@@ -8,21 +8,6 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 52), spacing: 12)], spacing: 12) {
-                        ForEach(Palette.presets + [library.customTheme]) { swatch($0) }
-                    }
-                    .padding(.vertical, 4)
-                    if library.themeID == "custom" {
-                        picker("Background", \.background)
-                        picker("Circle", \.breath)
-                        picker("Button", \.accent)
-                    }
-                } header: {
-                    Text("Theme")
-                } footer: {
-                    if library.themeID == "custom" { Text("Text colours adjust themselves so everything stays readable.") }
-                }
-                Section {
                     Toggle("Haptics", isOn: $library.haptics)
                 } footer: {
                     Text("A tap at each change of breath. Works on iPhone and Mac trackpads.")
@@ -39,6 +24,21 @@ struct SettingsView: View {
                     Link("Support", destination: URL(string: "https://airwell.jaybulb.com")!)
                 } footer: {
                     Text("Your patterns and history stay on this device.")
+                }
+                Section {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 52), spacing: 12)], spacing: 12) {
+                        ForEach(Palette.presets + [library.customTheme]) { swatch($0) }
+                    }
+                    .padding(.vertical, 4)
+                    if library.themeID == "custom" {
+                        picker("Background", \.background)
+                        picker("Circle", \.breath)
+                        picker("Button", \.accent)
+                    }
+                } header: {
+                    Text("Theme")
+                } footer: {
+                    if library.themeID == "custom" { Text("Text colours adjust themselves so everything stays readable.") }
                 }
             }
             .scrollContentBackground(.hidden)
