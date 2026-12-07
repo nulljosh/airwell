@@ -13,17 +13,17 @@ Rules that hold on every tick:
 
 ## Where things stand
 
-- The matrix has nine rows, all `open`. Nothing in it has shipped, and the loop has not run a tick yet.
-- No app code changed on 2026-12-07. The current code builds for the iOS Simulator.
+- The matrix has nine rows, all still `open`. Nothing has shipped.
+- Work has started on branch `ui-1.2`, not merged and not shipped. Five of the nine rows are coded there: full-screen session with pause, ending screen with a kind line, pattern purposes and rings, week strip, affirmations. Tests and screenshots are not verified yet. Do not touch the `ui-1.2` branch or its worktree from main.
+- Main itself is unchanged by this work. The current code builds for the iOS Simulator.
 - Today the session screen keeps the tab bar, does not keep the screen awake (no idle timer code exists in `ios/`), and has no pause or phase arc. That is row 1.
 - The ending screen does not exist. Sessions snap back to the start. That is row 2.
 - 1.1 is in the "In review" section of `roadmap.md`, written as it stands there. Check App Store Connect before saying anything about its state.
 
 ## Next, in order
 
-1. Row 1, the full-screen session: no tab bar while a session runs, screen stays awake for the session, soft layered circle, arc for the phase, pause. Lives mostly in `BreatheView.swift` and `Runner.swift`.
-2. Row 2, the ending: minutes, streak and a kind line when a session finishes, instead of snapping back. Uses `Library.swift` for the streak.
-3. Rows 3 to 9 in the order they sit in `roadmap.md`: the "say what each pattern is for" text, the week strip with checks, affirmations and mantras, the soft sound at each change, the open meditation timer, Apple Health, and the home screen widget.
+1. Finish `ui-1.2` (rows 1 to 5 are coded there). Run the tests, check each screen in light and dark on iPhone and Mac, then merge to main. Keep the rows open until that merge and the checks pass.
+2. Then the rows still on main, in `roadmap.md` order: soft sound at each change (off by default), open meditation timer, Save to Apple Health, home screen widget.
 
 Each tick: take the top `open` row, build it, screenshot light and dark into `screenshots/`, compare with the rivals, change the row's status to `done` with the commit, commit and push. Then the next tick.
 
