@@ -1,0 +1,20 @@
+"""Session, streak and pattern strings for make_strings.py, same language order."""
+S = {
+"Pause": ["Pausar", "Pause", "Pause", "Pausa", "Pausar", "一時停止", "일시 정지", "暂停", "暫停", "Пауза", "إيقاف مؤقت"],
+"Resume": ["Reanudar", "Reprendre", "Fortsetzen", "Riprendi", "Retomar", "再開", "계속", "继续", "繼續", "Продолжить", "استئناف"],
+"Paused": ["En pausa", "En pause", "Pausiert", "In pausa", "Em pausa", "一時停止中", "일시 정지됨", "已暂停", "已暫停", "На паузе", "متوقف مؤقتًا"],
+"Done": ["Listo", "Terminé", "Fertig", "Fine", "Concluído", "完了", "완료", "完成", "完成", "Готово", "تم"],
+"longest streak": ["racha más larga", "meilleure série", "längste Serie", "serie più lunga", "maior sequência", "最長連続", "최장 연속", "最长连续", "最長連續", "лучшая серия", "أطول سلسلة"],
+"%lld of 7 days this week": ["%lld de 7 días esta semana", "%lld jours sur 7 cette semaine", "%lld von 7 Tagen diese Woche", "%lld giorni su 7 questa settimana", "%lld de 7 dias nesta semana", "今週は7日中%lld日", "이번 주 7일 중 %lld일", "本周 7 天中的 %lld 天", "本週 7 天中的 %lld 天", "%lld из 7 дней на этой неделе", "%lld من 7 أيام هذا الأسبوع"],
+"Your own rhythm": ["Tu propio ritmo", "Votre propre rythme", "Dein eigener Rhythmus", "Il tuo ritmo", "Seu próprio ritmo", "自分のリズム", "나만의 리듬", "你自己的节奏", "你自己的節奏", "Ваш собственный ритм", "إيقاعك الخاص"],
+"Steady focus": ["Concentración serena", "Concentration stable", "Ruhiger Fokus", "Concentrazione stabile", "Foco estável", "落ち着いた集中", "차분한 집중", "稳定专注", "穩定專注", "Спокойная концентрация", "تركيز ثابت"],
+"Wind down for sleep": ["Relájate para dormir", "Se détendre avant de dormir", "Zur Ruhe kommen vor dem Schlaf", "Rilassati prima di dormire", "Desacelere para dormir", "眠る前のひととき", "잠들기 전 휴식", "睡前放松", "睡前放鬆", "Расслабление перед сном", "استرخاء قبل النوم"],
+"Let go of tension": ["Suelta la tensión", "Relâcher les tensions", "Anspannung loslassen", "Lascia andare la tensione", "Solte a tensão", "緊張をほどく", "긴장 풀기", "释放紧张", "釋放緊張", "Отпустите напряжение", "تخلّص من التوتر"],
+"Even and balanced": ["Parejo y equilibrado", "Régulier et équilibré", "Gleichmäßig und ausgeglichen", "Regolare ed equilibrato", "Uniforme e equilibrado", "均等でバランスよく", "고르고 균형 있게", "均匀平衡", "均勻平衡", "Ровно и сбалансированно", "منتظم ومتوازن"],
+"This breath is enough.": ["Esta respiración basta.", "Ce souffle suffit.", "Dieser Atemzug genügt.", "Questo respiro basta.", "Esta respiração basta.", "この一呼吸で十分。", "이 한 번의 숨이면 충분해요.", "这一次呼吸就足够了。", "這一次呼吸就足夠了。", "Этого вдоха достаточно.", "هذا النفس يكفي."],
+"I can slow down.": ["Puedo ir más despacio.", "Je peux ralentir.", "Ich darf langsamer werden.", "Posso rallentare.", "Posso desacelerar.", "ゆっくりでいい。", "천천히 가도 괜찮아요.", "我可以慢下来。", "我可以慢下來。", "Я могу замедлиться.", "يمكنني أن أتمهّل."],
+"One thing at a time.": ["Una cosa a la vez.", "Une chose à la fois.", "Eins nach dem anderen.", "Una cosa alla volta.", "Uma coisa de cada vez.", "ひとつずつ。", "한 번에 하나씩.", "一次只做一件事。", "一次只做一件事。", "Всё по порядку.", "شيء واحد في كل مرة."],
+"I am here, and that is enough.": ["Estoy aquí, y eso basta.", "Je suis là, et cela suffit.", "Ich bin hier, und das genügt.", "Sono qui, e questo basta.", "Estou aqui, e isso basta.", "ここにいる。それで十分。", "나는 여기 있고, 그걸로 충분해요.", "我在这里，这就足够了。", "我在這裡，這就足夠了。", "Я здесь, и этого достаточно.", "أنا هنا، وهذا يكفي."],
+"I can begin again.": ["Puedo volver a empezar.", "Je peux recommencer.", "Ich kann neu beginnen.", "Posso ricominciare.", "Posso recomeçar.", "また始められる。", "다시 시작할 수 있어요.", "我可以重新开始。", "我可以重新開始。", "Я могу начать снова.", "يمكنني أن أبدأ من جديد."],
+"I carry this calm with me.": ["Llevo esta calma conmigo.", "J'emporte ce calme avec moi.", "Ich nehme diese Ruhe mit.", "Porto questa calma con me.", "Levo esta calma comigo.", "この静けさを連れていく。", "이 평온함을 간직해요.", "我带着这份平静前行。", "我帶著這份平靜前行。", "Я уношу это спокойствие с собой.", "أحمل هذا الهدوء معي."],
+}

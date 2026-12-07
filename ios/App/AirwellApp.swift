@@ -23,17 +23,24 @@ struct RootView: View {
     @EnvironmentObject var library: Library
     @EnvironmentObject var runner: Runner
     @Environment(\.palette) private var palette
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var tab = UserDefaults.standard.integer(forKey: "tab") // launch argument, for screenshots
     @AppStorage("hasSeenWelcome") private var hasSeenWelcome = false
 
     var body: some View {
         ZStack {
-            TabView {
-                Tab("Breathe", systemImage: "wind") { BreatheView() }
-                Tab("Patterns", systemImage: "waveform.path") { PatternsView() }
-                Tab("Progress", systemImage: "flame") { ProgressTab() }
-                Tab("Settings", systemImage: "gearshape") { SettingsView() }
+            if runner.active {
+                SessionView().transition(.opacity)
+            } else {
+                TabView(selection: $tab) {
+                    Tab("Breathe", systemImage: "wind", value: 0) { BreatheView() }
+                    Tab("Patterns", systemImage: "waveform.path", value: 1) { PatternsView() }
+                    Tab("Progress", systemImage: "flame", value: 2) { ProgressTab() }
+                    Tab("Settings", systemImage: "gearshape", value: 3) { SettingsView() }
+                }
+                .tint(palette.breath.color)
+                .transition(.opacity)
             }
-            .tint(palette.breath.color)
             if !hasSeenWelcome {
                 WelcomeView { withAnimation(.smooth) { hasSeenWelcome = true } }
                     .transition(.opacity)
@@ -41,6 +48,11 @@ struct RootView: View {
             }
         }
         .animation(.smooth, value: library.themeID)
+        .animation(.smooth(duration: 0.5), value: runner.active)
+        .sensoryFeedback(trigger: runner.running) { _, running in library.haptics && running ? .impact(weight: .medium) : nil }
+        #if os(iOS)
+        .onChange(of: scenePhase) { _, phase in if phase == .background { runner.pause() } }
+        #endif
         .onAppear {
             runner.onPhase = { [library] phase in
                 AccessibilityNotification.Announcement(phase.label).post()
@@ -50,6 +62,11 @@ struct RootView: View {
                 library.record(pattern: name, seconds: seconds)
                 if done && library.haptics { Haptics.done() }
             }
+            #if DEBUG
+            // Screenshots: `-demo 12` opens twelve seconds into a one minute session.
+            let demo = UserDefaults.standard.double(forKey: "demo")
+            if demo > 0 { runner.begin(library.selected, minutes: 1, now: .now - demo) }
+            #endif
         }
     }
 }

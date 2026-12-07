@@ -120,3 +120,35 @@ private func library(_ dir: URL = FileManager.default.temporaryDirectory.appendi
     let p3 = RGB(Color(.displayP3, red: 1, green: 0, blue: 0))
     #expect((0...1).contains(p3.r) && (0...1).contains(p3.g) && (0...1).contains(p3.b))
 }
+
+@MainActor @Test func pausedTimeDoesNotCount() {
+    let r = Runner()
+    var ended: Int?
+    r.onEnd = { _, seconds, _ in ended = seconds }
+    let t0 = Date()
+    r.begin(Pattern.presets[0], minutes: 1, now: t0)
+    r.pause(now: t0.addingTimeInterval(20))
+    r.step(now: t0.addingTimeInterval(500))
+    #expect(r.running && r.paused, "a paused session never runs out")
+    r.resume(now: t0.addingTimeInterval(500))
+    r.stop(now: t0.addingTimeInterval(510))
+    #expect(ended == 30 && r.finished == 30 && r.active)
+    r.dismiss()
+    #expect(!r.active)
+}
+
+@Test func segmentsFillTheRing() {
+    let s = Pattern.presets[1].segments
+    #expect(s.map(\.phase) == [.inhale, .holdIn, .exhale])
+    #expect(s.first?.from == 0 && abs((s.last?.to ?? 0) - 1) < 1e-9)
+}
+
+@MainActor @Test func weekAndLongestStreak() {
+    let lib = library()
+    let cal = Calendar.current
+    #expect(lib.longestStreak() == 0)
+    for n in [0, 5, 6, 7] { lib.record(pattern: "Box", seconds: 60, date: cal.date(byAdding: .day, value: -n, to: .now)!) }
+    #expect(lib.longestStreak() == 3)
+    #expect(lib.week().count == 7)
+    #expect(lib.week().first { cal.isDateInToday($0.day) }?.done == true)
+}

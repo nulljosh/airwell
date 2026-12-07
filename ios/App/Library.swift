@@ -79,8 +79,11 @@ final class Library: ObservableObject {
 
     // MARK: history
 
+    /// Anything under this many seconds does not count as a session.
+    nonisolated static let shortest = 15
+
     func record(pattern: String, seconds: Int, date: Date = .now) {
-        guard seconds >= 15 else { return }
+        guard seconds >= Library.shortest else { return }
         records.insert(Record(date: date, pattern: pattern, seconds: seconds), at: 0)
         save()
     }
@@ -101,6 +104,25 @@ final class Library: ObservableObject {
             day = calendar.date(byAdding: .day, value: -1, to: day)!
         }
         return n
+    }
+
+    func longestStreak(calendar: Calendar = .current) -> Int {
+        let days = Set(records.map { calendar.startOfDay(for: $0.date) })
+        var best = 0, n = 0
+        var last: Date?
+        for day in days.sorted() {
+            n = last.flatMap { calendar.date(byAdding: .day, value: 1, to: $0) } == day ? n + 1 : 1
+            best = max(best, n)
+            last = day
+        }
+        return best
+    }
+
+    /// The seven days of this week and whether each has a session.
+    func week(now: Date = .now, calendar: Calendar = .current) -> [(day: Date, done: Bool)] {
+        guard let first = calendar.dateInterval(of: .weekOfYear, for: now)?.start else { return [] }
+        return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: first) }
+            .map { day in (day, records.contains { calendar.isDate($0.date, inSameDayAs: day) }) }
     }
 
     func minutesThisWeek(now: Date = .now, calendar: Calendar = .current) -> Int {

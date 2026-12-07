@@ -17,6 +17,7 @@ struct Tick: Equatable {
     var phase: Phase
     var remaining: Double   // seconds left in this phase
     var scale: Double       // circle size, 0.45 (empty) to 1 (full)
+    var turn: Double        // how far through the whole breath, 0 to 1
 }
 
 struct Pattern: Codable, Identifiable, Hashable {
@@ -33,6 +34,31 @@ struct Pattern: Codable, Identifiable, Hashable {
     /// Built-in names are translated, names you typed are shown as is.
     var title: String { isCustom ? name : L(name) }
 
+    /// What it is good for, in a few words.
+    var purpose: String {
+        if isCustom { return L("Your own rhythm") }
+        switch name {
+        case "Box": return L("Steady focus")
+        case "4-7-8": return L("Wind down for sleep")
+        case "Relax": return L("Let go of tension")
+        default: return L("Even and balanced")
+        }
+    }
+
+    /// The phases this pattern uses, zeros left out.
+    private var steps: [(phase: Phase, length: Double)] {
+        [(.inhale, inhale), (.holdIn, holdIn), (.exhale, exhale), (.holdOut, holdOut)].filter { $0.1 > 0 }
+    }
+
+    /// Each phase as a slice of the whole breath, 0 to 1.
+    var segments: [(phase: Phase, from: Double, to: Double)] {
+        var at = 0.0
+        return steps.map { s in
+            defer { at += s.length / cycle }
+            return (s.phase, at, at + s.length / cycle)
+        }
+    }
+
     var cycle: Double { inhale + holdIn + exhale + holdOut }
     var isValid: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty && inhale > 0 && exhale > 0 }
 
@@ -47,14 +73,14 @@ struct Pattern: Codable, Identifiable, Hashable {
 
     func tick(at t: Double) -> Tick {
         var t = t.truncatingRemainder(dividingBy: cycle)
-        let steps: [(Phase, Double)] = [(.inhale, inhale), (.holdIn, holdIn), (.exhale, exhale), (.holdOut, holdOut)]
-        for (phase, length) in steps where length > 0 {
+        let turn = t / cycle
+        for (phase, length) in steps {
             if t < length {
-                return Tick(phase: phase, remaining: length - t, scale: Pattern.scale(phase, t / length))
+                return Tick(phase: phase, remaining: length - t, scale: Pattern.scale(phase, t / length), turn: turn)
             }
             t -= length
         }
-        return Tick(phase: .inhale, remaining: inhale, scale: Pattern.low)
+        return Tick(phase: .inhale, remaining: inhale, scale: Pattern.low, turn: 0)
     }
 
     private static func scale(_ phase: Phase, _ p: Double) -> Double {

@@ -15,10 +15,8 @@ struct PatternsView: View {
                     }
                     ForEach(library.custom) { p in
                         row(p)
-                            .swipeActions {
-                                Button("Delete", role: .destructive) { library.delete(p) }
-                                Button("Edit") { editing = p }.tint(.gray)
-                            }
+                            .swipeActions { actions(p) }
+                            .contextMenu { actions(p) }
                     }
                 }
             }
@@ -34,14 +32,20 @@ struct PatternsView: View {
         }
     }
 
+    @ViewBuilder private func actions(_ p: Pattern) -> some View {
+        Button("Delete", role: .destructive) { library.delete(p) }
+        Button("Edit") { editing = p }.tint(.gray)
+    }
+
     private func row(_ p: Pattern) -> some View {
         Button {
             library.selectedID = p.id
         } label: {
-            HStack {
+            HStack(spacing: 16) {
+                PhaseRing(pattern: p, idle: 0.9, lineWidth: 3).frame(width: 36, height: 36)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(p.title).foregroundStyle(.primary)
-                    Text(p.summary).font(.subheadline).foregroundStyle(.secondary)
+                    Text(p.title).font(.headline).foregroundStyle(Color.primary)
+                    Text("\(p.purpose) · \(p.summary)" as String).font(.subheadline).foregroundStyle(.secondary)
                 }
                 Spacer()
                 if library.selectedID == p.id { Image(systemName: "checkmark").foregroundStyle(palette.breath.color).transition(.scale.combined(with: .opacity)) }

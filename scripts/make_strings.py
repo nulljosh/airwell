@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes ios/App/Localizable.xcstrings. Order: es fr de it pt-BR ja ko zh-Hans zh-Hant ru ar."""
 import json, pathlib
+import session_strings
 LANGS = ["es","fr","de","it","pt-BR","ja","ko","zh-Hans","zh-Hant","ru","ar"]
 S = {
 "Breathe": ["Respirar","Respirer","Atmen","Respira","Respirar","呼吸","호흡","呼吸","呼吸","Дыхание","تنفّس"],
@@ -70,6 +71,7 @@ S = {
 "Time to breathe": ["Hora de respirar","C'est l'heure de respirer","Zeit zum Atmen","È ora di respirare","Hora de respirar","呼吸の時間です","숨 쉴 시간이에요","该呼吸了","該呼吸了","Время подышать","حان وقت التنفّس"],
 "A few minutes is enough.": ["Unos minutos bastan.","Quelques minutes suffisent.","Ein paar Minuten genügen.","Bastano pochi minuti.","Alguns minutos bastam.","数分で十分です。","몇 분이면 충분해요.","几分钟就够了。","幾分鐘就夠了。","Достаточно нескольких минут.","بضع دقائق تكفي."],
 }
+S.update(session_strings.S)
 cat = {"sourceLanguage":"en","version":"1.0","strings":{}}
 for k,v in S.items():
     assert len(v)==len(LANGS),k
