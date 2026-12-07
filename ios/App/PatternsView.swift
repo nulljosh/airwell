@@ -8,6 +8,7 @@ struct PatternsView: View {
     var body: some View {
         NavigationStack {
             List {
+                Group {
                 Section("Built in") { ForEach(Pattern.presets) { row($0) } }
                 Section("Yours") {
                     if library.custom.isEmpty {
@@ -19,6 +20,8 @@ struct PatternsView: View {
                             .contextMenu { actions(p) }
                     }
                 }
+                }
+                .listRowBackground(palette.card)
             }
             .scrollContentBackground(.hidden)
             .background(palette.background.color)

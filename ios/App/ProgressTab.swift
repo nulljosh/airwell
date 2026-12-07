@@ -30,6 +30,7 @@ struct ProgressTab: View {
                         .swipeActions { Button("Delete", role: .destructive) { library.remove(r) } }
                     }
                 }
+                .listRowBackground(palette.card)
             }
             .scrollContentBackground(.hidden)
             .background(palette.background.color)

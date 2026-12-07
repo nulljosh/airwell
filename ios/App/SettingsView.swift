@@ -7,6 +7,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Group {
                 Section {
                     Toggle("Haptics", isOn: $library.haptics)
                 } footer: {
@@ -40,6 +41,8 @@ struct SettingsView: View {
                 } footer: {
                     if library.themeID == "custom" { Text("Text colours adjust themselves so everything stays readable.") }
                 }
+                }
+                .listRowBackground(palette.card)
             }
             .scrollContentBackground(.hidden)
             .background(palette.background.color)

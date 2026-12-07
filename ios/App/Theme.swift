@@ -49,6 +49,8 @@ struct Palette: Codable, Equatable, Identifiable {
     var accent: RGB
 
     var isDark: Bool { background.luminance < 0.18 }
+    /// List rows: a hint of the circle's colour on dark themes, white on light ones.
+    var card: Color { isDark ? breath.color.opacity(0.09) : .white }
     /// Text drawn on the breathing circle: the background if it contrasts enough, else black or white.
     var onBreath: RGB { background.contrast(with: breath) >= 4.5 ? background : breath.ink }
 
