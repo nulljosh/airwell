@@ -26,3 +26,6 @@ xcodebuild build -project Airwell.xcodeproj -scheme Airwell -destination 'generi
 
 ## App Store
 Bundle com.nulljosh.breathe (SK644396X9). ASC record 6810806058, listed as **Airwell** — "Breathe" and every other single-word candidate were taken. Repo, domain, on-page copy, and the Xcode target itself are all renamed to Airwell (2026-09-10); only the bundle ID still says "breathe" (renaming it would mean a new ASC bundle ID + app record — not worth it).
+
+## The loop
+The UI gap loop (`/loop /mobbin airwell until A+`) works the matrix in `roadmap.md` one row per tick. State, order and the restart prompt are in `docs/LOOP-HANDOFF.md`.
