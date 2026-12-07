@@ -17,7 +17,8 @@ Compared with Breathwrk, iBreathe, Oak, Open, State, The Breathing App, Headspac
 | Home screen widget | iBreathe | L | open |
 
 ## Native fleet
-- [ ] kmp/ module for Android + Windows/Linux desktop if that coverage matters later
+- [ ] Later: Android version, as a kmp/ module (covers Windows and Linux desktop too)
+- [ ] Later: a CLI, breathe along in the terminal
 
 ## Infra
 - /api + /mcp only if a backend feature ever needs one (none does yet).
