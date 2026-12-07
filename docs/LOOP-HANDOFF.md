@@ -12,11 +12,10 @@ Rules that hold on every tick:
 - Never claim a row is done until it is built, screenshotted in both modes and committed.
 
 ## Where things stand
-1.2 is on main: full-screen session with pause, an ending with a kind line, pattern rings and purposes, the week strip. Tests pass, checked on iPhone in dark and light and on the Mac in dark. Not submitted: the weekly gate is blocked.
+1.2 is on main: full-screen session with pause, an ending with a kind line, pattern rings and purposes, the week strip. Tests pass, checked on iPhone in dark and light and on the Mac in dark. Submitted for iPhone and Mac on 2026-12-07, waiting for review.
 
 ## Next, in order
-1. Submit 1.2 once the gate opens or Joshua says yes for Airwell.
-2. The rows left in `roadmap.md`: sound, meditation timer, Apple Health, widget.
+1. The rows left in `roadmap.md`: sound, meditation timer, Apple Health, widget.
 
 ## Restart prompt
 
