@@ -33,3 +33,6 @@ Compared with Breathwrk, iBreathe, Oak, Open, State, The Breathing App, Headspac
 
 ## Ingested 2026-11-29
 - [ ] Meditations
+
+## Ingested 2026-12-17
+- [ ] (Note "Airwell") Landing page needs a redesign.
