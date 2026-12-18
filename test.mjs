@@ -63,3 +63,9 @@ test("changing a running preset keeps one timer and stop cancels it", () => {
   assert.equal(timers.size, 0);
   assert.equal(element('label').textContent, 'Breathe');
 });
+
+test("the app says why it asks for Health, for saving and for reading", () => {
+  // Apple refuses the upload if either sentence is missing, even though Airwell never reads
+  const plist = readFileSync(new URL("./ios/App/Info.plist", import.meta.url), "utf8");
+  for (const key of ["NSHealthUpdateUsageDescription", "NSHealthShareUsageDescription"]) assert.match(plist, new RegExp(`<key>${key}</key>\\s*<string>[^<]{20,}`));
+});
