@@ -8,7 +8,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "1.5"
+    MARKETING_VERSION: "1.6"
     CURRENT_PROJECT_VERSION: "202612070149"
 targets:
   Airwell:
@@ -27,6 +27,28 @@ targets:
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: Airwell.entitlements
         CODE_SIGN_ENTITLEMENTS[sdk=macosx*]: Airwell-macOS.entitlements
+    dependencies:
+      - target: AirwellWidget
+        destinationFilters: [iOS]
+  AirwellWidget:
+    type: app-extension
+    supportedDestinations: [iOS]
+    sources:
+      - path: Widget
+      - path: App/Days.swift
+      - path: App/Theme.swift
+      - path: App/WidgetFace.swift
+      - path: App/Localizable.xcstrings
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.breathe.widget
+        INFOPLIST_FILE: Widget/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+        DEVELOPMENT_TEAM: QMM486NPYC
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Widget/Widget.entitlements
+        SKIP_INSTALL: YES
   AirwellTests:
     type: bundle.unit-test
     supportedDestinations: [iOS, macOS]

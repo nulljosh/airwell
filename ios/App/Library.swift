@@ -1,5 +1,8 @@
 import Foundation
 import UserNotifications
+#if os(iOS)
+import WidgetKit
+#endif
 
 struct Record: Codable, Identifiable, Equatable {
     var id = UUID()
@@ -25,8 +28,8 @@ final class Library: ObservableObject {
     @Published var reminderOn: Bool { didSet { defaults.set(reminderOn, forKey: "reminderOn"); syncReminder() } }
     @Published var reminderTime: Date { didSet { defaults.set(reminderTime, forKey: "reminderTime"); syncReminder() } }
     @Published var reminderDenied = false
-    @Published var themeID: String { didSet { defaults.set(themeID, forKey: "theme") } }
-    @Published var customTheme: Palette { didSet { defaults.set(try? JSONEncoder().encode(customTheme), forKey: "customTheme") } }
+    @Published var themeID: String { didSet { defaults.set(themeID, forKey: "theme"); shareWithWidget() } }
+    @Published var customTheme: Palette { didSet { defaults.set(try? JSONEncoder().encode(customTheme), forKey: "customTheme"); shareWithWidget() } }
 
     nonisolated static var defaultFile: URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -57,6 +60,19 @@ final class Library: ObservableObject {
 
     private func save() {
         try? JSONEncoder().encode(Saved(custom: custom, records: records)).write(to: file, options: .atomic)
+        shareWithWidget()
+    }
+
+    /// The Home Screen widget reads its streak, week and colours from the App Group.
+    func shareWithWidget() {
+        #if os(iOS)
+        guard file == Library.defaultFile else { return }   // tests write elsewhere and leave the widget alone
+        let days = Set(records.map { Calendar.current.startOfDay(for: $0.date) }).sorted(by: >).prefix(60)
+        let snap = Snapshot(days: Array(days), palette: palette)
+        guard snap != Snapshot.load() else { return }
+        snap.save()
+        WidgetCenter.shared.reloadAllTimelines()
+        #endif
     }
 
     // MARK: theme
@@ -100,15 +116,7 @@ final class Library: ObservableObject {
 
     /// Days in a row with at least one session. Today not yet done does not break a streak.
     func streak(now: Date = .now, calendar: Calendar = .current) -> Int {
-        let days = Set(records.map { calendar.startOfDay(for: $0.date) })
-        var day = calendar.startOfDay(for: now)
-        if !days.contains(day) { day = calendar.date(byAdding: .day, value: -1, to: day)! }
-        var n = 0
-        while days.contains(day) {
-            n += 1
-            day = calendar.date(byAdding: .day, value: -1, to: day)!
-        }
-        return n
+        Days.streak(records.map(\.date), now: now, calendar: calendar)
     }
 
     func longestStreak(calendar: Calendar = .current) -> Int {
@@ -125,9 +133,7 @@ final class Library: ObservableObject {
 
     /// The seven days of this week and whether each has a session.
     func week(now: Date = .now, calendar: Calendar = .current) -> [(day: Date, done: Bool)] {
-        guard let first = calendar.dateInterval(of: .weekOfYear, for: now)?.start else { return [] }
-        return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: first) }
-            .map { day in (day, records.contains { calendar.isDate($0.date, inSameDayAs: day) }) }
+        Days.week(records.map(\.date), now: now, calendar: calendar)
     }
 
     func minutesThisWeek(now: Date = .now, calendar: Calendar = .current) -> Int {

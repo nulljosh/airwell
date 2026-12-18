@@ -50,6 +50,8 @@ jobs:
             xcrun simctl io "$D" screenshot "out/session-$look.png"
             xcrun simctl launch --terminate-running-process "$D" $ID -demo 12 -hasSeenWelcome YES -selected 00000000-0000-0000-0000-000000000005; sleep 6
             xcrun simctl io "$D" screenshot "out/open-$look.png"
+            xcrun simctl launch --terminate-running-process "$D" $ID -widgets YES -hasSeenWelcome YES; sleep 5
+            xcrun simctl io "$D" screenshot "out/widgets-$look.png"
           done
           sips -g pixelWidth -g pixelHeight out/*.png | grep -c pixelWidth
       - uses: actions/upload-artifact@v4
