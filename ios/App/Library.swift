@@ -20,6 +20,8 @@ final class Library: ObservableObject {
     @Published var minutes: Int { didSet { defaults.set(minutes, forKey: "minutes") } }
     @Published var haptics: Bool { didSet { defaults.set(haptics, forKey: "haptics") } }
     @Published var sound: Bool { didSet { defaults.set(sound, forKey: "sound") } }   // 1.3, off until switched on
+    @Published var health: Bool { didSet { defaults.set(health, forKey: "health") } }   // 1.5, Apple Health mindful minutes
+    @Published var healthDenied = false
     @Published var reminderOn: Bool { didSet { defaults.set(reminderOn, forKey: "reminderOn"); syncReminder() } }
     @Published var reminderTime: Date { didSet { defaults.set(reminderTime, forKey: "reminderTime"); syncReminder() } }
     @Published var reminderDenied = false
@@ -39,6 +41,7 @@ final class Library: ObservableObject {
         minutes = defaults.object(forKey: "minutes") as? Int ?? 3
         haptics = defaults.object(forKey: "haptics") as? Bool ?? true
         sound = defaults.bool(forKey: "sound")
+        health = defaults.bool(forKey: "health")
         themeID = defaults.string(forKey: "theme") ?? Palette.night.id
         customTheme = (defaults.data(forKey: "customTheme").flatMap { try? JSONDecoder().decode(Palette.self, from: $0) }) ?? .custom()
         reminderOn = defaults.bool(forKey: "reminderOn")

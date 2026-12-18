@@ -1,0 +1,77 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Airwell guarda cada sesión de respiración en Salud como Minutos de atención plena. No lee nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Airwell enregistre chaque séance de respiration dans Santé en Minutes de pleine conscience. Il ne lit rien."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Airwell sichert jede Atemsitzung in Health als Achtsamkeitsminuten. Es liest nichts."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Airwell salva ogni sessione di respirazione in Salute come Minuti di consapevolezza. Non legge nulla."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Airwell salva cada sessão de respiração no Saúde como Minutos de atenção plena. Não lê nada."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Airwellは呼吸セッションをマインドフルネスの時間としてヘルスケアに保存します。何も読み取りません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Airwell은 각 호흡 세션을 마음챙김 시간으로 건강 앱에 저장합니다. 아무것도 읽지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Airwell 会把每次呼吸练习作为正念分钟数存入健康,不读取任何数据。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Airwell 會把每次呼吸練習作為正念分鐘數存入健康,不讀取任何資料。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Airwell сохраняет каждый сеанс дыхания в Здоровье как минуты осознанности. Ничего не читает."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحفظ Airwell كل جلسة تنفّس في تطبيق صحتي كدقائق يقظة ذهنية. ولا يقرأ أي شيء."
+          }
+        }
+      }
+    }
+  }
+}

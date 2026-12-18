@@ -61,6 +61,7 @@ struct RootView: View {
             }
             runner.onEnd = { [library] name, seconds, done in
                 library.record(pattern: name, seconds: seconds)
+                if library.health && seconds >= Library.shortest { Health.save(seconds: seconds) }   // the same sessions the app counts
                 if done && library.haptics { Haptics.done() }
                 if done && library.sound { Chime.play(.rest) }   // a bell when the time is up
             }

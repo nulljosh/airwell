@@ -13,7 +13,7 @@ Compared with Breathwrk, iBreathe, Oak, Open, State, The Breathing App, Headspac
 |---|---|---|---|
 | Soft sound at each change, off by default (the web app has one) | iBreathe, The Breathing App | M | done, 1.3: Settings > Sound, a tone made on the device, higher in, lower out, ambient on iPhone |
 | Open meditation timer, no pattern (also in the notes list) | Oak, Open | M | done, 1.4: "Open" pattern, a plain timer with a faint ring, a slow swell and a bell at both ends |
-| Save to Apple Health | iBreathe | M | open |
+| Save to Apple Health | iBreathe | M | done, 1.5: Settings > Save to Apple Health, off by default, writes Mindful Minutes and reads nothing; iPhone only (Health has no Mac app) |
 | Home screen widget | iBreathe | L | open |
 
 ## Native fleet

@@ -164,3 +164,12 @@ private func library(_ dir: URL = FileManager.default.temporaryDirectory.appendi
     #expect(lib.week().count == 7)
     #expect(lib.week().first { cal.isDateInToday($0.day) }?.done == true)
 }
+
+@MainActor @Test func soundAndHealthStartOffAndPersist() {
+    let defaults = UserDefaults(suiteName: UUID().uuidString)!
+    let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".json")
+    let lib = Library(file: file, defaults: defaults)
+    #expect(!lib.sound && !lib.health)
+    lib.health = true
+    #expect(Library(file: file, defaults: defaults).health)
+}

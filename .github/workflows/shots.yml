@@ -43,7 +43,7 @@ jobs:
           for look in light dark; do
             xcrun simctl ui "$D" appearance $look
             for t in 0 1 2 3; do
-              xcrun simctl launch --terminate-running-process "$D" $ID -tab $t -hasSeenWelcome YES -sound YES; sleep 6
+              xcrun simctl launch --terminate-running-process "$D" $ID -tab $t -hasSeenWelcome YES -sound YES -health YES; sleep 6
               xcrun simctl io "$D" screenshot "out/tab$t-$look.png"
             done
             xcrun simctl launch --terminate-running-process "$D" $ID -demo 12 -hasSeenWelcome YES; sleep 6
