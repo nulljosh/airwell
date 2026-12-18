@@ -34,7 +34,7 @@ import SwiftUI
     for t in stride(from: 0.0, through: 125, by: 7.5) {
         let k = open.tick(at: t)
         #expect(k.phase == .rest)
-        #expect(k.scale >= 0.68 && k.scale <= 0.76)
+        #expect(k.scale >= 0.68 - 1e-9 && k.scale <= 0.76 + 1e-9)   // 0.72 ± 0.04 lands a hair outside in floating point
         #expect(k.turn >= 0 && k.turn < 1)
     }
 }
