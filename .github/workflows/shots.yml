@@ -33,7 +33,11 @@ jobs:
           echo "D=$D" >> "$GITHUB_ENV"
           xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b > /dev/null
       - name: Unit tests (nothing else runs the Swift tests)
-        run: set -o pipefail; xcodebuild test -quiet -scheme Airwell -destination "id=$D" -derivedDataPath build COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO 2>&1 | tail -25
+        run: |
+          xcodebuild test -scheme Airwell -destination "id=$D" -derivedDataPath build -resultBundlePath tests.xcresult COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > test.log 2>&1 && { grep -E "Test run with|Executed" test.log | tail -2; exit 0; }
+          grep -E "✘|error:|failed|Fatal|crash" test.log | head -60
+          xcrun xcresulttool get test-results summary --path tests.xcresult | head -80
+          exit 1
       - name: Every tab, light and dark, and a session
         run: |
           mkdir -p out; APP=$(ls -d build/Build/Products/Debug-iphonesimulator/*.app | head -1)
