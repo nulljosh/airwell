@@ -11,7 +11,7 @@ Compared with Breathwrk, iBreathe, Oak, Open, State, The Breathing App, Headspac
 
 | Gap | Who has it | Size | Status |
 |---|---|---|---|
-| Soft sound at each change, off by default (the web app has one) | iBreathe, The Breathing App | M | open |
+| Soft sound at each change, off by default (the web app has one) | iBreathe, The Breathing App | M | done, 1.3: Settings > Sound, a tone made on the device, higher in, lower out, ambient on iPhone |
 | Open meditation timer, no pattern (also in the notes list) | Oak, Open | M | open |
 | Save to Apple Health | iBreathe | M | open |
 | Home screen widget | iBreathe | L | open |

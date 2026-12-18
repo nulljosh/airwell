@@ -14,6 +14,11 @@ struct SettingsView: View {
                     Text("A tap at each change of breath. Works on iPhone and Mac trackpads.")
                 }
                 Section {
+                    Toggle("Sound", isOn: $library.sound)
+                } footer: {
+                    Text("A soft tone at each change of breath: higher in, lower out.")
+                }
+                Section {
                     Toggle("Daily reminder", isOn: $library.reminderOn)
                     if library.reminderOn {
                         DatePicker("Time", selection: $library.reminderTime, displayedComponents: .hourAndMinute)
