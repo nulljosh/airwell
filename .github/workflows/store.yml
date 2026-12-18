@@ -1,0 +1,29 @@
+# The iPhone and Mac apps as the App Store wants them, built with the newest Xcode and not signed (artifact "store").
+# The certificates stay off GitHub: scripts/appstore.sh signs and packages the result on Joshua's Mac. Run by hand before a release.
+name: store
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  store:
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xg.zip" | shasum -a 256 -c
+          unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Archive both
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); echo "$X"; export DEVELOPER_DIR=$X
+          xcodegen; mkdir -p out
+          for p in iOS macOS; do
+            xcodebuild archive -quiet -scheme Airwell -configuration Release -destination "generic/platform=$p" -archivePath "build/$p.xcarchive" COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E 'error:' build.log | sort -u | head -30; tail -5 build.log; exit 1; }
+            ditto -c -k --keepParent "build/$p.xcarchive/Products/Applications/Airwell.app" "out/Airwell-$p.zip"
+          done
+          lipo -archs build/macOS.xcarchive/Products/Applications/Airwell.app/Contents/MacOS/Airwell; ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: store, path: ios/out }
