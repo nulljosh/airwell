@@ -4,15 +4,15 @@ How Airwell makes money. The company plan is `REVENUE.md` in the Code root; the 
 
 ## Price and rail
 
-$0.99 upfront on the App Store, iPhone and Mac (ASC 6810806058). Apple keeps 15% under the Small Business Program, so each sale pays about $0.84. The web app at airwell.jaybulb.com stays free. The web is the trial and the store is the checkout.
+Free to download (ASC 6810806058), iPhone and Mac. From 1.7, Airwell Pro is $1.99 a month or $14.99 a year after 3 free days, sold through the App Store. Apple keeps 15%. The web app at airwell.jaybulb.com stays free and has no Pro.
 
 ## What is actually sold
 
-The native app: custom patterns, history, streaks and a reminder. The four built-in patterns are generic and run free on the web. The landing art is dithered from public domain paintings, so nothing sold belongs to anyone else.
+Any number of your own patterns (the first is free) and a theme you design. Every built-in pattern, the ready-made themes, history, streaks, the widget, reminders, sound and Apple Health stay free. Anyone who had Airwell before 1.7 keeps everything (`ProPlan.hadItBefore`).
 
 ## Who pays and why
 
-Someone who wants a breathing tool that works and asks for nothing else. Most breathing apps want a subscription. Airwell wants one dollar, once, and the native app keeps the history and reminders that the web page does not.
+Someone who breathes with it most days and wants it to be their own.
 
 ## Cost to serve
 
@@ -25,26 +25,6 @@ No paid API, no accounts, no server code. Hosting is Cloudflare's free tier, sta
 - 2026-10-03: the native rewrite was resubmitted. The earlier web view build was rejected under 4.3(a).
 - Revenue: no verified number (the App Store Connect key cannot read sales yet).
 
-## Role in the company plan
-
-Catalogue. GTM.md lists it as a $0.99 app that is free on the web. It serves Stage 0 of REVENUE.md as one more proof that a stranger pays a dollar. It is not a hero app, so it gets no push of its own.
-
-## Next
-
-Give the App Store Connect key the Sales role, then read the first month of Airwell sales against its web visits. If the store sells nothing for a month, the price goes back to free.
-
-## Million, billion, trillion
-
-**A million.** Airwell is the breathing app people recommend because it costs one dollar and never asks for a login.
-
-**A billion.** Airwell ships as the calm tool on every Joshua Tree machine, the thing you open when you need to slow down.
-
-**A trillion.** Airwell is a small habit that comes with every device, and nobody thinks about where it came from.
-
 ## Change it
 
-`asc pricing schedule create --app 6810806058 --price 0.99 --base-territory USA --start-date YYYY-MM-DD`. Swap `--price 0.99` for `--free` to revert. No build, no review. Only with Joshua's yes in chat.
-
-Anyone who got Airwell while it was free keeps it free.
-
-*ASC 6810806058. Verified 2026-11-02.*
+Plan prices live in App Store Connect and in `ios/UITests/Airwell.storekit`. Only with Joshua's yes in chat.

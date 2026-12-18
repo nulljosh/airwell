@@ -28,7 +28,10 @@ struct PatternsView: View {
             .navigationTitle("Patterns")
             .toolbar {
                 Button("New pattern", systemImage: "plus") {
-                    editing = Pattern(name: "", inhale: 4, holdIn: 0, exhale: 6, holdOut: 0, isCustom: true)
+                    Task {   // the first one of your own is free
+                        guard library.custom.isEmpty || (await ProStore.shared.allows()) else { return }
+                        editing = Pattern(name: "", inhale: 4, holdIn: 0, exhale: 6, holdOut: 0, isCustom: true)
+                    }
                 }
             }
             .sheet(item: $editing) { PatternEditor(pattern: $0) }
