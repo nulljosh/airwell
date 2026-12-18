@@ -27,6 +27,18 @@ import SwiftUI
     #expect(p.tick(at: 2).scale > Pattern.low)
 }
 
+@Test func openTimerHasNoPattern() {
+    let open = Pattern.presets.first { $0.isOpen }!
+    #expect(open.segments.isEmpty)
+    #expect(open.summary == L("Timer only"))
+    for t in stride(from: 0.0, through: 125, by: 7.5) {
+        let k = open.tick(at: t)
+        #expect(k.phase == .rest)
+        #expect(k.scale >= 0.68 && k.scale <= 0.76)
+        #expect(k.turn >= 0 && k.turn < 1)
+    }
+}
+
 @Test func validation() {
     #expect(!Pattern(name: " ", inhale: 4, holdIn: 0, exhale: 4, holdOut: 0).isValid)
     #expect(!Pattern(name: "x", inhale: 0, holdIn: 0, exhale: 4, holdOut: 0).isValid)

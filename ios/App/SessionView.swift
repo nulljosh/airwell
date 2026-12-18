@@ -47,15 +47,17 @@ struct SessionView: View {
     private func circle(_ pattern: Pattern) -> some View {
         let count = Int((runner.tick?.remaining ?? 0).rounded(.up))
         return BreathCircle(pattern: pattern, tick: runner.tick) {
-            Text(count, format: .number).font(.largeTitle.weight(.semibold)).monospacedDigit()
-                .contentTransition(.numericText(countsDown: true))
-                .animation(.snappy, value: count)
+            if !pattern.isOpen {   // Open has no phase to count down; the time left is above
+                Text(count, format: .number).font(.largeTitle.weight(.semibold)).monospacedDigit()
+                    .contentTransition(.numericText(countsDown: true))
+                    .animation(.snappy, value: count)
+            }
         }
         .opacity(runner.paused ? 0.5 : 1)
         .animation(.smooth, value: runner.paused)
         .accessibilityElement()
         .accessibilityLabel(runner.tick?.phase.label ?? "")
-        .accessibilityValue(String(localized: "\(count) seconds"))
+        .accessibilityValue(pattern.isOpen ? timeLeft : String(localized: "\(count) seconds"))
         .accessibilityAddTraits(.updatesFrequently)
     }
 

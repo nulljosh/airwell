@@ -62,6 +62,7 @@ struct RootView: View {
             runner.onEnd = { [library] name, seconds, done in
                 library.record(pattern: name, seconds: seconds)
                 if done && library.haptics { Haptics.done() }
+                if done && library.sound { Chime.play(.rest) }   // a bell when the time is up
             }
             #if DEBUG
             // Screenshots: `-demo 12` opens twelve seconds into a one minute session.
