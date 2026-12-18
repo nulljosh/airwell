@@ -41,6 +41,9 @@ struct RootView: View {
                 .tint(palette.breath.color)
                 .transition(.opacity)
             }
+            #if DEBUG && os(iOS)
+            if UserDefaults.standard.bool(forKey: "widgets") { WidgetGallery().zIndex(2) }   // screenshots: `-widgets YES`
+            #endif
             if !hasSeenWelcome {
                 WelcomeView { withAnimation(.smooth) { hasSeenWelcome = true } }
                     .transition(.opacity)
@@ -54,6 +57,7 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in if phase == .background { runner.pause() } }
         #endif
         .onAppear {
+            library.shareWithWidget()   // so the widget has the streak even before the next session
             runner.onPhase = { [library] phase in
                 AccessibilityNotification.Announcement(phase.label).post()
                 if library.haptics { Haptics.pulse(phase) }
@@ -61,7 +65,9 @@ struct RootView: View {
             }
             runner.onEnd = { [library] name, seconds, done in
                 library.record(pattern: name, seconds: seconds)
+                if library.health && seconds >= Library.shortest { Health.save(seconds: seconds) }   // the same sessions the app counts
                 if done && library.haptics { Haptics.done() }
+                if done && library.sound { Chime.play(.rest) }   // a bell when the time is up
             }
             #if DEBUG
             // Screenshots: `-demo 12` opens twelve seconds into a one minute session.
@@ -128,3 +134,34 @@ struct WelcomeView: View {
         .accessibilityElement(children: .combine)
     }
 }
+
+#if DEBUG && os(iOS)
+/// The widget at Home Screen size, in a dark theme and a light one, for the CI screenshots.
+private struct WidgetGallery: View {
+    let days = [0, 1, 2, 4, 5].map { Calendar.current.date(byAdding: .day, value: -$0, to: .now)! }
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 28) {
+                ForEach([Palette.night, Palette.paper]) { p in
+                    HStack(spacing: 22) {
+                        tile(.small, p, width: 170)
+                        tile(.small, Palette.presets.first { $0.id == (p.isDark ? "forest" : "ember") }!, width: 170)
+                    }
+                    tile(.medium, p, width: 362)
+                }
+            }
+            .padding(.vertical, 60)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color(white: 0.55))
+    }
+
+    func tile(_ size: WidgetFace.Size, _ p: Palette, width: CGFloat) -> some View {
+        WidgetFace(size: size, days: days, palette: p)
+            .padding(16)
+            .frame(width: width, height: 170)
+            .background(p.background.color, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+}
+#endif

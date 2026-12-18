@@ -25,6 +25,9 @@ struct PhaseRing: View {
 
     var body: some View {
         ZStack {
+            if pattern.segments.isEmpty {   // Open: one faint whole ring, nothing to follow
+                Circle().stroke(palette.breath.color.opacity(idle), lineWidth: lineWidth)
+            }
             ForEach(pattern.segments, id: \.phase) { s in
                 Arc(from: s.from, to: s.to, gap: lineWidth * 2.5)
                     .stroke(palette.breath.color.opacity(s.phase == active ? 1 : idle), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))

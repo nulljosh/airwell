@@ -12,9 +12,9 @@ Compared with Breathwrk, iBreathe, Oak, Open, State, The Breathing App, Headspac
 | Gap | Who has it | Size | Status |
 |---|---|---|---|
 | Soft sound at each change, off by default (the web app has one) | iBreathe, The Breathing App | M | done, 1.3: Settings > Sound, a tone made on the device, higher in, lower out, ambient on iPhone |
-| Open meditation timer, no pattern (also in the notes list) | Oak, Open | M | open |
-| Save to Apple Health | iBreathe | M | open |
-| Home screen widget | iBreathe | L | open |
+| Open meditation timer, no pattern (also in the notes list) | Oak, Open | M | done, 1.4: "Open" pattern, a plain timer with a faint ring, a slow swell and a bell at both ends |
+| Save to Apple Health | iBreathe | M | done, 1.5: Settings > Save to Apple Health, off by default, writes Mindful Minutes and reads nothing; iPhone only (Health has no Mac app) |
+| Home screen widget | iBreathe | L | done, 1.6: small and medium, streak and this week in the app's theme, read from the App Group; iPhone only for now |
 
 ## Native fleet
 - [ ] Later: Android version, as a kmp/ module (covers Windows and Linux desktop too)
@@ -33,6 +33,3 @@ Compared with Breathwrk, iBreathe, Oak, Open, State, The Breathing App, Headspac
 
 ## Ingested 2026-11-29
 - [ ] Meditations
-
-## Ingested 2026-12-17
-- [ ] (Note "Airwell") Landing page needs a redesign.

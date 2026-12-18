@@ -18,6 +18,22 @@ struct SettingsView: View {
                 } footer: {
                     Text("A soft tone at each change of breath: higher in, lower out.")
                 }
+                if Health.available {
+                    Section {
+                        Toggle("Save to Apple Health", isOn: $library.health)
+                            .onChange(of: library.health) { _, on in
+                                guard on else { return }
+                                library.healthDenied = false
+                                Task { if !(await Health.authorize()) { library.healthDenied = true; library.health = false } }
+                            }
+                    } footer: {
+                        if library.healthDenied {
+                            Text("Airwell can't write to Health. Allow it in the Health app under Sharing, Apps, Airwell.")
+                        } else {
+                            Text("Each session is saved as Mindful Minutes. Airwell reads nothing from Health.")
+                        }
+                    }
+                }
                 Section {
                     Toggle("Daily reminder", isOn: $library.reminderOn)
                     if library.reminderOn {

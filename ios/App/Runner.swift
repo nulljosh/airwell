@@ -55,6 +55,7 @@ enum Chime {
         case .inhale: 523.25            // C5
         case .exhale: 392.0             // G4
         case .holdIn, .holdOut: 440.0   // A4, the web app's note
+        case .rest: 329.63              // E4: the open timer's bell, at its start and every session's end
         }
     }
 

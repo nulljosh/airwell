@@ -15,7 +15,7 @@ Rules that hold on every tick:
 1.2 is on main: full-screen session with pause, an ending with a kind line, pattern rings and purposes, the week strip. Tests pass, checked on iPhone in dark and light and on the Mac in dark. Submitted for iPhone and Mac on 2026-12-07, waiting for review.
 
 ## Next, in order
-1. The rows left in `roadmap.md`: sound, meditation timer, Apple Health, widget.
+1. The gap matrix is built: sound (1.3), open timer (1.4), Apple Health (1.5), widget (1.6). Next: a Mac widget, then the `apple` skill checks over every screen before 2.0. Apple account: HealthKit and the App Group `group.com.nulljosh.breathe` are on the app ID, and `com.nulljosh.breathe.widget` is registered (2026-12-18); the old provisioning profiles are invalid, so the next signed build makes new ones.
 
 ## Restart prompt
 

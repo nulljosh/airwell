@@ -27,6 +27,18 @@ import SwiftUI
     #expect(p.tick(at: 2).scale > Pattern.low)
 }
 
+@Test func openTimerHasNoPattern() {
+    let open = Pattern.presets.first { $0.isOpen }!
+    #expect(open.segments.isEmpty)
+    #expect(open.summary == L("Timer only"))
+    for t in stride(from: 0.0, through: 125, by: 7.5) {
+        let k = open.tick(at: t)
+        #expect(k.phase == .rest)
+        #expect(k.scale >= 0.68 - 1e-9 && k.scale <= 0.76 + 1e-9)   // 0.72 ± 0.04 lands a hair outside in floating point
+        #expect(k.turn >= 0 && k.turn < 1)
+    }
+}
+
 @Test func validation() {
     #expect(!Pattern(name: " ", inhale: 4, holdIn: 0, exhale: 4, holdOut: 0).isValid)
     #expect(!Pattern(name: "x", inhale: 0, holdIn: 0, exhale: 4, holdOut: 0).isValid)
@@ -151,4 +163,13 @@ private func library(_ dir: URL = FileManager.default.temporaryDirectory.appendi
     #expect(lib.longestStreak() == 3)
     #expect(lib.week().count == 7)
     #expect(lib.week().first { cal.isDateInToday($0.day) }?.done == true)
+}
+
+@MainActor @Test func soundAndHealthStartOffAndPersist() {
+    let defaults = UserDefaults(suiteName: UUID().uuidString)!
+    let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".json")
+    let lib = Library(file: file, defaults: defaults)
+    #expect(!lib.sound && !lib.health)
+    lib.health = true
+    #expect(Library(file: file, defaults: defaults).health)
 }
