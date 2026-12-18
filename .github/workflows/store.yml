@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   store:
-    runs-on: macos-15
+    runs-on: macos-15-intel   # the Apple silicon ones can be out of stock for 15 minutes, and then GitHub gives up
     timeout-minutes: 30
     defaults: { run: { working-directory: ios } }
     steps:
