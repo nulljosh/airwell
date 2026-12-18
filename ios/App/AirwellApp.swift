@@ -57,6 +57,7 @@ struct RootView: View {
             runner.onPhase = { [library] phase in
                 AccessibilityNotification.Announcement(phase.label).post()
                 if library.haptics { Haptics.pulse(phase) }
+                if library.sound { Chime.play(phase) }
             }
             runner.onEnd = { [library] name, seconds, done in
                 library.record(pattern: name, seconds: seconds)
