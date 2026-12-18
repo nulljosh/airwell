@@ -8,8 +8,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "1.6"
-    CURRENT_PROJECT_VERSION: "202612181250"
+    MARKETING_VERSION: "1.7"
+    CURRENT_PROJECT_VERSION: "202612181900"
 targets:
   Airwell:
     type: application
@@ -62,7 +62,30 @@ targets:
         "TEST_HOST[sdk=macosx*]": $(BUILT_PRODUCTS_DIR)/Airwell.app/Contents/MacOS/Airwell
         GENERATE_INFOPLIST_FILE: YES
         DEVELOPMENT_TEAM: QMM486NPYC
+  # Buys Airwell Pro from a local test store. Run by .github/workflows/test.yml.
+  AirwellUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+        excludes: ["*.storekit"]
+      - path: UITests/Airwell.storekit
+        buildPhase: resources
+    dependencies:
+      - target: Airwell
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.breathe.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Airwell
 schemes:
+  AirwellPro:
+    build:
+      targets:
+        Airwell: all
+        AirwellUITests: [test]
+    test:
+      targets: [AirwellUITests]
   Airwell:
     build:
       targets:

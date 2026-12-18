@@ -24,6 +24,9 @@ xcodebuild build -project Airwell.xcodeproj -scheme Airwell -destination 'platfo
 xcodebuild build -project Airwell.xcodeproj -scheme Airwell -destination 'generic/platform=iOS Simulator'
 ```
 
+## Airwell Pro (from 1.7)
+`AppPro.swift` is the same file in every app; `AirwellPro.swift` has this app's words. Pro: more than one pattern of your own, and the custom theme. Keep `ios/UITests/Airwell.storekit` the same as App Store Connect. Money: `MONEY.md`.
+
 ## App Store
 Bundle com.nulljosh.breathe (SK644396X9). ASC record 6810806058, listed as **Airwell** — "Breathe" and every other single-word candidate were taken. Repo, domain, on-page copy, and the Xcode target itself are all renamed to Airwell (2026-09-10); only the bundle ID still says "breathe" (renaming it would mean a new ASC bundle ID + app record — not worth it).
 

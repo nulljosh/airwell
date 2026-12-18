@@ -3,11 +3,15 @@ import SwiftUI
 struct SettingsView: View {
     @EnvironmentObject var library: Library
     @Environment(\.palette) private var palette
+    @ObservedObject private var pro = ProStore.shared
 
     var body: some View {
         NavigationStack {
             Form {
                 Group {
+                if ProStore.canSell {
+                    Section { ProRow() } header: { Text(verbatim: pro.plan.name) } footer: { ProFooter() }
+                }
                 Section {
                     Toggle("Haptics", isOn: $library.haptics)
                 } footer: {
@@ -52,7 +56,7 @@ struct SettingsView: View {
                         ForEach(Palette.presets + [library.customTheme]) { swatch($0) }
                     }
                     .padding(.vertical, 4)
-                    if library.themeID == "custom" {
+                    if library.themeID == "custom", pro.isPro {
                         picker("Background", \.background)
                         picker("Circle", \.breath)
                         picker("Button", \.accent)
@@ -76,7 +80,13 @@ struct SettingsView: View {
 
     private func swatch(_ p: Palette) -> some View {
         let picked = library.themeID == p.id
-        return Button { library.themeID = p.id } label: {
+        return Button {
+            if p.id == "custom", !picked || !pro.isPro {
+                Task { if await pro.allows() { library.themeID = p.id } }
+            } else {
+                library.themeID = p.id
+            }
+        } label: {
             ZStack {
                 Circle().fill(p.background.color)
                 Circle().fill(p.breath.color).scaleEffect(0.55)

@@ -173,3 +173,8 @@ private func library(_ dir: URL = FileManager.default.temporaryDirectory.appendi
     lib.health = true
     #expect(Library(file: file, defaults: defaults).health)
 }
+
+@MainActor @Test func peopleFromBeforePlansKeepEverything() {
+    for old in ["1.0", "1.2", "1.6", "202612070149", "202612181250"] { #expect(ProPlan.app.hadItBefore(old)) }
+    for new in ["1.7", "1.10", "202612181900"] { #expect(!ProPlan.app.hadItBefore(new)) }
+}

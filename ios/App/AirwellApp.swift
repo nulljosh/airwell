@@ -24,6 +24,7 @@ struct RootView: View {
     @EnvironmentObject var runner: Runner
     @Environment(\.palette) private var palette
     @Environment(\.scenePhase) private var scenePhase
+    @ObservedObject private var pro = ProStore.shared
     @State private var tab = UserDefaults.standard.integer(forKey: "tab") // launch argument, for screenshots
     @AppStorage("hasSeenWelcome") private var hasSeenWelcome = false
 
@@ -50,6 +51,7 @@ struct RootView: View {
                     .zIndex(1)
             }
         }
+        .proPlans($pro.showingPlans)
         .animation(.smooth, value: library.themeID)
         .animation(.smooth(duration: 0.5), value: runner.active)
         .sensoryFeedback(trigger: runner.running) { _, running in library.haptics && running ? .impact(weight: .medium) : nil }
