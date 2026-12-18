@@ -2,3 +2,4 @@
 ios/*.xcodeproj
 .asc/artifacts/
 .asc/signing/
+__pycache__/
