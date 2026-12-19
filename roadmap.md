@@ -34,4 +34,4 @@ Compared with Breathwrk, iBreathe, Oak, Open, State, The Breathing App, Headspac
 ## Ingested 2026-11-16
 
 ## Ingested 2026-11-29
-- [ ] Meditations
+- [ ] Meditations on iPhone and Mac. In on the web app: four short guided ones, 2, 5 or 10 minutes, and words with each breath
