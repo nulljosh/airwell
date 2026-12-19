@@ -69,3 +69,14 @@ test("the app says why it asks for Health, for saving and for reading", () => {
   const plist = readFileSync(new URL("./ios/App/Info.plist", import.meta.url), "utf8");
   for (const key of ["NSHealthUpdateUsageDescription", "NSHealthShareUsageDescription"]) assert.match(plist, new RegExp(`<key>${key}</key>\\s*<string>[^<]{20,}`));
 });
+
+test("a meditation gives every line its turn, in order", () => {
+  const src = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes("function runPhase"));
+  const lineAt = new Function(src.match(/function lineAt\([\s\S]*?\n  }/)[0] + "return lineAt;")();
+  const meditations = new Function("return " + src.match(/const MEDITATIONS = ({[\s\S]*?\n  });/)[1])();
+  for (const name of [...html.matchAll(/data-med="([^"]+)"/g)].map(m => m[1])) {
+    const lines = meditations[name], seen = [];
+    for (let left = 120; left > 0; left--) { const l = lineAt(lines, left, 120); if (seen.at(-1) !== l) seen.push(l); }
+    assert.deepEqual(seen, lines, name);
+  }
+});

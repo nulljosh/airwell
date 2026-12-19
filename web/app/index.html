@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>Breathe. Airwell</title>
-<meta name="description" content="Follow the circle. Box, 4-7-8, Relax, Coherent or your own counts.">
+<meta name="description" content="Follow the circle, with a few kind words if you like, or sit with a short meditation.">
 <link rel="canonical" href="https://airwell.jaybulb.com/app/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -19,6 +19,15 @@
   .app-bar a { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
   .app-bar .back { font-weight: 400; color: var(--sub); }
   .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: clamp(16px, 5vw, 64px) 16px; }
+  .modes { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 24px; border-radius: var(--r-pill); background: var(--bg2); }
+  .modes button { height: 44px; padding: 0 24px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  .modes button[aria-pressed=true] { background: var(--bg); box-shadow: 0 1px 4px rgba(0, 0, 0, .16); }
+  .words { display: flex; align-items: center; justify-content: center; min-height: 64px; max-width: 420px; margin: 0 auto 16px; font-size: 20px; line-height: 28px; text-wrap: balance; }
+  .words:empty { display: none; }
+  .tool [hidden] { display: none; }
+  .lengths { margin-bottom: 24px; }
+  .lengths button { min-width: 72px; }
+  @media (max-width: 480px) { .controls button { padding: 0 16px; white-space: nowrap; } .lengths.presets { grid-template-columns: repeat(3, 1fr); } .lengths button { min-width: 0; } }
 </style>
 </head>
 <body>
@@ -29,22 +38,39 @@
 <main class="stage">
   <div class="art stage-art" style="--img: url(/art/monet.png)" aria-hidden="true"></div>
       <div class="tool" id="tool">
+        <div class="modes" role="group" aria-label="What to do">
+          <button id="modeBreathe" aria-pressed="true">Breathe</button>
+          <button id="modeMeditate" aria-pressed="false">Meditate</button>
+        </div>
         <div class="presets" id="presets">
           <button data-pattern="4,4,4,4" class="active">Box</button>
           <button data-pattern="4,7,8,0">4-7-8</button>
           <button data-pattern="4,0,6,0">Relax</button>
           <button data-pattern="5,0,5,0">Coherent</button>
         </div>
+        <div class="presets" id="meditations" hidden>
+          <button data-med="body" class="active">Body scan</button>
+          <button data-med="count">Counting breaths</button>
+          <button data-med="kind">Kindness</button>
+          <button data-med="let">Letting go</button>
+        </div>
+        <div class="presets lengths" id="lengths" hidden role="group" aria-label="Length">
+          <button data-min="2">2 min</button>
+          <button data-min="5" class="active">5 min</button>
+          <button data-min="10">10 min</button>
+        </div>
         <div class="breath">
           <div class="ring"></div>
           <div class="circle" id="circle"><span id="label">Breathe</span></div>
         </div>
+        <p class="words" id="words" aria-live="polite"></p>
         <div class="reps" id="reps">Rep <span id="repCount">0</span></div>
         <div class="controls">
           <button class="start" id="toggle">Start</button>
           <button class="ghost" id="soundToggle" aria-pressed="false">Sound off</button>
+          <button class="ghost" id="wordsToggle" aria-pressed="false">Words off</button>
         </div>
-        <details class="custom">
+        <details class="custom" id="custom">
           <summary>Custom pattern</summary>
           <div class="custom-row">
             <label>In <input type="number" id="cIn" min="0" max="30" value="4"></label>
@@ -73,6 +99,86 @@
   let audioCtx = null;
   const phaseNames = ['Inhale','Hold','Exhale','Hold'];
   const phaseScale = [1.4, 1.4, 0.8, 0.8];
+
+  // A few words for each breath: the first on the way in, the second on the way out.
+  const MANTRAS = [
+    ['I am here.', 'This is enough.'],
+    ['I can slow down.', 'Nothing to fix right now.'],
+    ['One breath in.', 'One thing let go.'],
+    ['I am allowed to rest.', 'The rest can wait.'],
+    ['I have done hard things.', 'I can do the next small one.'],
+    ['I meet this moment.', 'I let it pass.'],
+    ['I am kind to myself.', 'I can begin again.'],
+    ['Soft shoulders.', 'Soft hands.'],
+  ];
+  // Each line gets an equal share of the time, so the longer the sitting, the longer the quiet after it.
+  const MEDITATIONS = {
+    body: ['Sit or lie down, and let yourself be held up.', 'Notice your feet. Warm or cool, heavy or light.', 'Let your legs rest.',
+      'Feel your back against whatever is behind it.', 'Let your belly move on its own.', 'Let your hands be still.', 'Drop your shoulders a little.',
+      'Loosen your jaw.', 'Let your eyes be soft.', 'Feel your whole body, breathing.'],
+    count: ['Let your breath find its own pace.', 'Count one on the next breath out.', 'Then two, then three, all the way to ten.', 'At ten, start again at one.',
+      'If you lose count, you have noticed. Start again at one.', 'No need to hurry to ten.', 'Let the counting grow quiet.', 'Now let the numbers go, and just breathe.'],
+    kind: ['Think of someone who is easy to love.', 'Wish them well. May you be safe.', 'May you be at ease.', 'Now turn the same words to yourself.', 'May I be safe.', 'May I be at ease.',
+      'Think of someone you pass by and hardly know.', 'May you be at ease, too.', 'Let the wish go out as far as it likes.', 'Rest in the quiet after it.'],
+    let: ['Let the day be as it was.', 'Notice what is still holding on.', 'You do not have to solve it now.', 'Breathe in, and see it clearly.', 'Breathe out, and loosen your grip.',
+      'Thoughts will come. Let them pass like cars on a street.', 'Come back to the breath, as often as you need.', 'There is nothing to carry for this minute.'],
+  };
+  const words = document.getElementById('words');
+  const wordsBtn = document.getElementById('wordsToggle');
+  let wordsOn = false, meditating = false, med = 'body', medMinutes = 5, medTimer = null, medEnd = 0;
+
+  // Which line to show with `left` of `total` seconds to go.
+  function lineAt(lines, left, total){
+    return lines[Math.min(lines.length - 1, Math.max(0, Math.floor((total - left) / total * lines.length)))];
+  }
+  function say(text){ if (words.textContent !== text) words.textContent = text; }
+  function setWords(on){
+    wordsOn = on;
+    wordsBtn.setAttribute('aria-pressed', on);
+    wordsBtn.textContent = on ? 'Words on' : 'Words off';
+    if (!meditating) say(on ? (running ? words.textContent : 'A few words with each breath.') : '');
+  }
+  wordsBtn.addEventListener('click', ()=>{
+    setWords(!wordsOn);
+    try { localStorage.setItem('breathe-words', wordsOn ? '1' : '0'); } catch(e) {}
+  });
+  try { wordsOn = localStorage.getItem('breathe-words') === '1'; } catch(e) {}
+  setWords(wordsOn);
+
+  function setMode(meditate){
+    stop();
+    meditating = meditate;
+    for (const [id, on] of [['modeBreathe', !meditate], ['modeMeditate', meditate]]) document.getElementById(id).setAttribute('aria-pressed', on);
+    for (const id of ['presets', 'custom', 'reps', 'wordsToggle']) document.getElementById(id).hidden = meditate;
+    for (const id of ['meditations', 'lengths']) document.getElementById(id).hidden = !meditate;
+    label.textContent = meditate ? medMinutes + ':00' : 'Breathe';
+    say(meditate ? MEDITATIONS[med][0] : wordsOn ? 'A few words with each breath.' : '');
+  }
+  document.getElementById('modeBreathe').addEventListener('click', ()=>setMode(false));
+  document.getElementById('modeMeditate').addEventListener('click', ()=>setMode(true));
+  function choose(group, read){
+    const buttons = document.querySelectorAll('#' + group + ' button');
+    buttons.forEach(btn=>btn.addEventListener('click', ()=>{
+      buttons.forEach(b=>b.classList.toggle('active', b === btn));
+      read(btn.dataset);
+      setMode(true);
+    }));
+  }
+  choose('meditations', d=>{ med = d.med; });
+  choose('lengths', d=>{ medMinutes = Number(d.min); });
+
+  function meditate(){
+    const left = Math.max(0, Math.ceil((medEnd - Date.now()) / 1000));
+    if (left === 0){
+      chime();
+      stop();
+      say('That is the end. Take your time getting up.');
+      return;
+    }
+    label.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+    say(lineAt(MEDITATIONS[med], left, medMinutes * 60));
+    medTimer = setTimeout(meditate, 1000);
+  }
 
   function chime(){
     if (!soundOn) return;
@@ -139,10 +245,14 @@
     clearTimeout(timer);
     if (i % 4 === 0 && i !== 0) { reps++; repCount.textContent = reps; }
     phaseIdx = i % 4;
-    const dur = pattern[phaseIdx];
+    const beat = meditating ? [5, 0, 5, 0] : pattern;
+    const dur = beat[phaseIdx];
     if (dur === 0){ runPhase(phaseIdx+1); return; }
-    label.textContent = phaseNames[phaseIdx];
-    chime();
+    if (!meditating){
+      label.textContent = phaseNames[phaseIdx];
+      if (wordsOn && phaseIdx % 2 === 0) say(MANTRAS[reps % MANTRAS.length][phaseIdx / 2]);
+      chime();
+    }
     circle.style.transitionDuration = dur + 's';
     circle.style.transform = `translate(-50%,-50%) scale(${phaseScale[phaseIdx]})`;
     timer = setTimeout(()=>runPhase(i+1), dur*1000);
@@ -154,15 +264,18 @@
     toggleBtn.textContent = 'Stop';
     reps = 0; repCount.textContent = 0;
     runPhase(0);
+    if (meditating){ chime(); medEnd = Date.now() + medMinutes * 60000; meditate(); }
   }
   function stop(){
     if (!running) return;
     running = false;
     toggleBtn.textContent = 'Start';
     clearTimeout(timer);
+    clearTimeout(medTimer);
     circle.style.transitionDuration = '1s';
     circle.style.transform = 'translate(-50%,-50%) scale(1)';
-    label.textContent = 'Breathe';
+    label.textContent = meditating ? medMinutes + ':00' : 'Breathe';
+    say(!meditating && wordsOn ? 'A few words with each breath.' : meditating ? MEDITATIONS[med][0] : '');
   }
 
   toggleBtn.addEventListener('click', ()=> running ? stop() : start());
