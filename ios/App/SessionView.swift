@@ -27,6 +27,12 @@ struct SessionView: View {
                     .contentTransition(.opacity)
                     .animation(.smooth(duration: 0.3), value: runner.tick?.phase)
                 Text(timeLeft).font(.headline).monospacedDigit().foregroundStyle(.secondary)
+                if library.words, !pattern.isOpen {   // Open has no breaths to put words to
+                    Text(L(EndingView.lines[runner.breaths % EndingView.lines.count]))
+                        .font(.title3).multilineTextAlignment(.center).lineLimit(2, reservesSpace: true)
+                        .contentTransition(.opacity)
+                        .animation(.smooth(duration: 0.3), value: runner.breaths)
+                }
             }
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .combine)
@@ -83,6 +89,7 @@ struct EndingView: View {
     @Environment(\.palette) private var palette
     var seconds: Int
 
+    /// Also shown one per breath during a session, when Words with each breath is on.
     static let lines = ["This breath is enough.", "I can slow down.", "One thing at a time.",
                         "I am here, and that is enough.", "I can begin again.", "I carry this calm with me."]
 
