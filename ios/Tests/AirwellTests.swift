@@ -174,6 +174,31 @@ private func library(_ dir: URL = FileManager.default.temporaryDirectory.appendi
     #expect(Library(file: file, defaults: defaults).health)
 }
 
+@MainActor @Test func wordsStartOffAndPersist() {
+    let defaults = UserDefaults(suiteName: UUID().uuidString)!
+    let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".json")
+    let lib = Library(file: file, defaults: defaults)
+    #expect(!lib.words)
+    lib.words = true
+    #expect(Library(file: file, defaults: defaults).words)
+}
+
+@MainActor @Test func runnerCountsBreaths() {
+    let r = Runner()
+    let t0 = Date()
+    r.begin(Pattern.presets[0], minutes: 1, now: t0)
+    #expect(r.breaths == 0)
+    r.step(now: t0.addingTimeInterval(15))
+    #expect(r.breaths == 0, "the same words for the whole breath")
+    r.step(now: t0.addingTimeInterval(33))
+    #expect(r.breaths == 2)
+    r.stop(now: t0.addingTimeInterval(34))
+    r.begin(Pattern.presets.first { $0.isOpen }!, minutes: 1, now: t0)
+    r.step(now: t0.addingTimeInterval(33))
+    #expect(r.breaths == 0, "Open has no breaths to count")
+    r.stop(now: t0.addingTimeInterval(34))
+}
+
 @MainActor @Test func peopleFromBeforePlansKeepEverything() {
     for old in ["1.0", "1.2", "1.6", "202612070149", "202612181250"] { #expect(ProPlan.app.hadItBefore(old)) }
     for new in ["1.7", "1.10", "202612181900"] { #expect(!ProPlan.app.hadItBefore(new)) }

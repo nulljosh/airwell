@@ -34,4 +34,5 @@ Compared with Breathwrk, iBreathe, Oak, Open, State, The Breathing App, Headspac
 ## Ingested 2026-11-16
 
 ## Ingested 2026-11-29
-- [ ] Meditations on iPhone and Mac. In on the web app: four short guided ones, 2, 5 or 10 minutes, and words with each breath
+- [ ] Meditations on iPhone and Mac. In on the web app: four short guided ones, 2, 5 or 10 minutes
+- [x] Affirmations with each breath, off by default: Words on the web app, Settings > Kind words with each breath on iPhone and Mac (1.7)

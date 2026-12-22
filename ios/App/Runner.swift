@@ -102,6 +102,8 @@ enum Awake {
 final class Runner: ObservableObject {
     @Published private(set) var tick: Tick?
     @Published private(set) var left: Double = 0
+    /// Whole breaths taken so far. Stays 0 for Open, which has none to count.
+    private(set) var breaths = 0
     /// Seconds breathed in the session that just ended, until `dismiss()`.
     @Published private(set) var finished: Int?
     @Published private var pausedAt: Date?
@@ -161,6 +163,7 @@ final class Runner: ObservableObject {
         if t >= total { return finish(seconds: Int(total), done: true) }
         let tick = pattern.tick(at: t)
         if tick.phase != lastPhase { lastPhase = tick.phase; onPhase?(tick.phase) }
+        breaths = pattern.isOpen ? 0 : Int(t / pattern.cycle)
         self.tick = tick
         left = total - t
     }
