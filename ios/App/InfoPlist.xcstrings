@@ -8,67 +8,67 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell guarda cada sesión de respiración en Salud como Minutos de atención plena. No lee nada."
+            "value": "Airwell guarda en Salud cada sesión de respiración que terminas como Minutos de atención plena. Por ejemplo, una sesión de 5 minutos añade 5 Minutos de atención plena al día de hoy en la app Salud. Airwell nunca lee tus datos de Salud."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell enregistre chaque séance de respiration dans Santé en Minutes de pleine conscience. Il ne lit rien."
+            "value": "Airwell enregistre dans Santé chaque séance de respiration terminée en Minutes de pleine conscience. Par exemple, une séance de 5 minutes ajoute 5 Minutes de pleine conscience à la journée dans l’app Santé. Airwell ne lit jamais vos données de santé."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell sichert jede Atemsitzung in Health als Achtsamkeitsminuten. Es liest nichts."
+            "value": "Airwell sichert jede beendete Atemsitzung in Health als Achtsamkeitsminuten. Eine Sitzung von 5 Minuten fügt zum Beispiel dem heutigen Tag in der App „Health“ 5 Achtsamkeitsminuten hinzu. Airwell liest deine Gesundheitsdaten nie."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell salva ogni sessione di respirazione in Salute come Minuti di consapevolezza. Non legge nulla."
+            "value": "Airwell salva in Salute ogni sessione di respirazione completata come Minuti di consapevolezza. Ad esempio, una sessione di 5 minuti aggiunge 5 Minuti di consapevolezza alla giornata di oggi nell’app Salute. Airwell non legge mai i tuoi dati di Salute."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Airwell salva cada sessão de respiração no Saúde como Minutos de atenção plena. Não lê nada."
+            "value": "O Airwell salva no app Saúde cada sessão de respiração concluída como Minutos de atenção plena. Por exemplo, uma sessão de 5 minutos adiciona 5 Minutos de atenção plena ao dia de hoje no app Saúde. O Airwell nunca lê seus dados de saúde."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwellは呼吸セッションをマインドフルネスの時間としてヘルスケアに保存します。何も読み取りません。"
+            "value": "Airwellは、終えた呼吸セッションをマインドフルネスの時間としてヘルスケアに保存します。たとえば、5分のセッションは、ヘルスケアAppの今日のマインドフルネスの時間に5分として追加されます。Airwellがヘルスケアのデータを読み取ることはありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell은 각 호흡 세션을 마음챙김 시간으로 건강 앱에 저장합니다. 아무것도 읽지 않습니다."
+            "value": "Airwell은 완료한 각 호흡 세션을 마음챙김 시간으로 건강 앱에 저장합니다. 예를 들어 5분 세션을 마치면 건강 앱의 오늘 기록에 마음챙김 시간 5분이 추가됩니다. Airwell은 건강 데이터를 절대 읽지 않습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell 会把每次呼吸练习作为正念分钟数存入健康,不读取任何数据。"
+            "value": "Airwell 会把你完成的每次呼吸练习作为正念分钟数存入“健康”。例如,完成一次 5 分钟的练习后,“健康”App 中今天会增加 5 分钟正念时间。Airwell 绝不会读取你的健康数据。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell 會把每次呼吸練習作為正念分鐘數存入健康,不讀取任何資料。"
+            "value": "Airwell 會把你完成的每次呼吸練習作為正念分鐘數存入「健康」。例如,完成一次 5 分鐘的練習後,「健康」App 中今天會增加 5 分鐘正念時間。Airwell 絕不會讀取你的健康資料。"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell сохраняет каждый сеанс дыхания в Здоровье как минуты осознанности. Ничего не читает."
+            "value": "Airwell сохраняет каждый завершённый сеанс дыхания в «Здоровье» как минуты осознанности. Например, сеанс в 5 минут добавит 5 минут осознанности к сегодняшнему дню в приложении «Здоровье». Airwell никогда не читает ваши данные о здоровье."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يحفظ Airwell كل جلسة تنفّس في تطبيق صحتي كدقائق يقظة ذهنية. ولا يقرأ أي شيء."
+            "value": "يحفظ Airwell كل جلسة تنفّس تُكملها في تطبيق صحتي كدقائق يقظة ذهنية. على سبيل المثال، تضيف جلسة مدتها 5 دقائق 5 دقائق يقظة ذهنية إلى اليوم في تطبيق صحتي. ولا يقرأ Airwell بياناتك الصحية أبدًا."
           }
         }
       }
@@ -79,67 +79,67 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell guarda cada sesión de respiración en Salud como Minutos de atención plena. No lee nada."
+            "value": "Airwell guarda en Salud cada sesión de respiración que terminas como Minutos de atención plena. Por ejemplo, una sesión de 5 minutos añade 5 Minutos de atención plena al día de hoy en la app Salud. Airwell nunca lee tus datos de Salud."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell enregistre chaque séance de respiration dans Santé en Minutes de pleine conscience. Il ne lit rien."
+            "value": "Airwell enregistre dans Santé chaque séance de respiration terminée en Minutes de pleine conscience. Par exemple, une séance de 5 minutes ajoute 5 Minutes de pleine conscience à la journée dans l’app Santé. Airwell ne lit jamais vos données de santé."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell sichert jede Atemsitzung in Health als Achtsamkeitsminuten. Es liest nichts."
+            "value": "Airwell sichert jede beendete Atemsitzung in Health als Achtsamkeitsminuten. Eine Sitzung von 5 Minuten fügt zum Beispiel dem heutigen Tag in der App „Health“ 5 Achtsamkeitsminuten hinzu. Airwell liest deine Gesundheitsdaten nie."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell salva ogni sessione di respirazione in Salute come Minuti di consapevolezza. Non legge nulla."
+            "value": "Airwell salva in Salute ogni sessione di respirazione completata come Minuti di consapevolezza. Ad esempio, una sessione di 5 minuti aggiunge 5 Minuti di consapevolezza alla giornata di oggi nell’app Salute. Airwell non legge mai i tuoi dati di Salute."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Airwell salva cada sessão de respiração no Saúde como Minutos de atenção plena. Não lê nada."
+            "value": "O Airwell salva no app Saúde cada sessão de respiração concluída como Minutos de atenção plena. Por exemplo, uma sessão de 5 minutos adiciona 5 Minutos de atenção plena ao dia de hoje no app Saúde. O Airwell nunca lê seus dados de saúde."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwellは呼吸セッションをマインドフルネスの時間としてヘルスケアに保存します。何も読み取りません。"
+            "value": "Airwellは、終えた呼吸セッションをマインドフルネスの時間としてヘルスケアに保存します。たとえば、5分のセッションは、ヘルスケアAppの今日のマインドフルネスの時間に5分として追加されます。Airwellがヘルスケアのデータを読み取ることはありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell은 각 호흡 세션을 마음챙김 시간으로 건강 앱에 저장합니다. 아무것도 읽지 않습니다."
+            "value": "Airwell은 완료한 각 호흡 세션을 마음챙김 시간으로 건강 앱에 저장합니다. 예를 들어 5분 세션을 마치면 건강 앱의 오늘 기록에 마음챙김 시간 5분이 추가됩니다. Airwell은 건강 데이터를 절대 읽지 않습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell 会把每次呼吸练习作为正念分钟数存入健康,不读取任何数据。"
+            "value": "Airwell 会把你完成的每次呼吸练习作为正念分钟数存入“健康”。例如,完成一次 5 分钟的练习后,“健康”App 中今天会增加 5 分钟正念时间。Airwell 绝不会读取你的健康数据。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell 會把每次呼吸練習作為正念分鐘數存入健康,不讀取任何資料。"
+            "value": "Airwell 會把你完成的每次呼吸練習作為正念分鐘數存入「健康」。例如,完成一次 5 分鐘的練習後,「健康」App 中今天會增加 5 分鐘正念時間。Airwell 絕不會讀取你的健康資料。"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Airwell сохраняет каждый сеанс дыхания в Здоровье как минуты осознанности. Ничего не читает."
+            "value": "Airwell сохраняет каждый завершённый сеанс дыхания в «Здоровье» как минуты осознанности. Например, сеанс в 5 минут добавит 5 минут осознанности к сегодняшнему дню в приложении «Здоровье». Airwell никогда не читает ваши данные о здоровье."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يحفظ Airwell كل جلسة تنفّس في تطبيق صحتي كدقائق يقظة ذهنية. ولا يقرأ أي شيء."
+            "value": "يحفظ Airwell كل جلسة تنفّس تُكملها في تطبيق صحتي كدقائق يقظة ذهنية. على سبيل المثال، تضيف جلسة مدتها 5 دقائق 5 دقائق يقظة ذهنية إلى اليوم في تطبيق صحتي. ولا يقرأ Airwell بياناتك الصحية أبدًا."
           }
         }
       }
