@@ -34,9 +34,9 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Airwell saves each breathing session to Health as Mindful Minutes. It reads nothing.</string>
+	<string>Airwell saves each breathing session you finish to Health as Mindful Minutes. For example, a 5-minute session adds 5 Mindful Minutes to today in the Health app. Airwell never reads your Health data.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Airwell saves each breathing session to Health as Mindful Minutes. It reads nothing.</string>
+	<string>Airwell saves each breathing session you finish to Health as Mindful Minutes. For example, a 5-minute session adds 5 Mindful Minutes to today in the Health app. Airwell never reads your Health data.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSApplicationCategoryType</key>
