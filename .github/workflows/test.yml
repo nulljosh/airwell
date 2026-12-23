@@ -36,6 +36,7 @@ jobs:
     needs: changes
     if: github.event_name == 'pull_request' && needs.changes.outputs.app == 'true'
     # An Intel Mac: GitHub is short of its Apple silicon ones, and these start sooner. Slower once started.
+    # ARCHS=x86_64 on the test line: without it the app builds arm64 only and the test runner is killed before it connects.
     runs-on: macos-15-intel
     timeout-minutes: 75
     env: {DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer}
@@ -49,7 +50,7 @@ jobs:
       - run: cd ios && xcodegen generate
       - name: Buy Airwell Pro on an iPhone
         run: |
-          xcodebuild test -project ios/Airwell.xcodeproj -scheme AirwellPro -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=26.2' -resultBundlePath pro.xcresult -test-timeouts-enabled YES -maximum-test-execution-time-allowance 420 CODE_SIGN_IDENTITY=- > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+          xcodebuild test -project ios/Airwell.xcodeproj -scheme AirwellPro -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=26.2' -resultBundlePath pro.xcresult ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO -test-timeouts-enabled YES -maximum-test-execution-time-allowance 420 CODE_SIGN_IDENTITY=- > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
           grep -E "Test Case.*(passed|failed)|Executed" build.log | tail -5
       - name: Mac build
         run: xcodebuild build -quiet -project ios/Airwell.xcodeproj -scheme Airwell -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO
