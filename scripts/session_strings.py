@@ -17,4 +17,5 @@ S = {
 "I am here, and that is enough.": ["Estoy aquí, y eso basta.", "Je suis là, et cela suffit.", "Ich bin hier, und das genügt.", "Sono qui, e questo basta.", "Estou aqui, e isso basta.", "ここにいる。それで十分。", "나는 여기 있고, 그걸로 충분해요.", "我在这里，这就足够了。", "我在這裡，這就足夠了。", "Я здесь, и этого достаточно.", "أنا هنا، وهذا يكفي."],
 "I can begin again.": ["Puedo volver a empezar.", "Je peux recommencer.", "Ich kann neu beginnen.", "Posso ricominciare.", "Posso recomeçar.", "また始められる。", "다시 시작할 수 있어요.", "我可以重新开始。", "我可以重新開始。", "Я могу начать снова.", "يمكنني أن أبدأ من جديد."],
 "I carry this calm with me.": ["Llevo esta calma conmigo.", "J'emporte ce calme avec moi.", "Ich nehme diese Ruhe mit.", "Porto questa calma con me.", "Levo esta calma comigo.", "この静けさを連れていく。", "이 평온함을 간직해요.", "我带着这份平静前行。", "我帶著這份平靜前行。", "Я уношу это спокойствие с собой.", "أحمل هذا الهدوء معي."],
+"Words with each breath": ["Palabras con cada respiración", "Des mots à chaque souffle", "Worte zu jedem Atemzug", "Parole a ogni respiro", "Palavras a cada respiração", "呼吸ごとの言葉", "호흡마다 한마디", "每次呼吸的话语", "每次呼吸的話語", "Слова с каждым вдохом", "كلمات مع كل نفس"],
 }

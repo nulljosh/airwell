@@ -119,6 +119,11 @@ final class Runner: ObservableObject {
     var paused: Bool { pausedAt != nil }
     /// Running, paused or showing its ending.
     var active: Bool { running || finished != nil }
+    /// Whole breaths taken so far. Open has no breaths to count.
+    var breaths: Int {
+        guard let pattern, pattern.cycle > 0 else { return 0 }
+        return Int((total - left) / pattern.cycle)
+    }
 
     func begin(_ pattern: Pattern, minutes: Int, now: Date = .now) {
         self.pattern = pattern

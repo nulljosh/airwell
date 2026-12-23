@@ -22,6 +22,9 @@ struct SettingsView: View {
                 } footer: {
                     Text("A soft tone at each change of breath: higher in, lower out.")
                 }
+                Section {
+                    Toggle("Words with each breath", isOn: $library.words)
+                }
                 if Health.available {
                     Section {
                         Toggle("Save to Apple Health", isOn: $library.health)

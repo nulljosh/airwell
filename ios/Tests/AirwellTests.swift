@@ -97,6 +97,28 @@ private func library(_ dir: URL = FileManager.default.temporaryDirectory.appendi
     #expect(!r.running)
 }
 
+@MainActor @Test func wordsStartOffAndFollowEachBreath() {
+    let defaults = UserDefaults(suiteName: UUID().uuidString)!
+    let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".json")
+    let lib = Library(file: file, defaults: defaults)
+    #expect(!lib.words)
+    lib.words = true
+    #expect(Library(file: file, defaults: defaults).words)
+
+    let r = Runner()
+    let t0 = Date()
+    r.begin(Pattern.presets[2], minutes: 1, now: t0)
+    #expect(r.breaths == 0)
+    r.step(now: t0.addingTimeInterval(9))
+    #expect(r.breaths == 0, "the same words in and out")
+    r.step(now: t0.addingTimeInterval(11))
+    #expect(r.breaths == 1)
+    r.stop(now: t0.addingTimeInterval(11))
+    r.begin(Pattern.presets.first { $0.isOpen }!, minutes: 1, now: t0)
+    r.step(now: t0.addingTimeInterval(30))
+    #expect(r.breaths == 0, "Open has no breaths")
+}
+
 @MainActor @Test func endingEarlyReportsSecondsBreathed() {
     let r = Runner()
     var ended: (String, Int, Bool)?
