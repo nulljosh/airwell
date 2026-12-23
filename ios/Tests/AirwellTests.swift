@@ -174,6 +174,17 @@ private func library(_ dir: URL = FileManager.default.temporaryDirectory.appendi
     #expect(Library(file: file, defaults: defaults).health)
 }
 
+@Test func meditationGivesEveryLineItsTurnInOrder() {
+    for count in [4, 8, 10] {
+        var seen: [Int] = []
+        for left in stride(from: 120, through: 1, by: -1) {
+            let i = Meditation.lineIndex(left: Double(left), total: 120, count: count)
+            if seen.last != i { seen.append(i) }
+        }
+        #expect(seen == Array(0..<count), "\(count) lines")
+    }
+}
+
 @MainActor @Test func peopleFromBeforePlansKeepEverything() {
     for old in ["1.0", "1.2", "1.6", "202612070149", "202612181250"] { #expect(ProPlan.app.hadItBefore(old)) }
     for new in ["1.7", "1.10", "202612181900"] { #expect(!ProPlan.app.hadItBefore(new)) }
