@@ -7,3 +7,4 @@ kmp/.gradle/
 kmp/.kotlin/
 kmp/build/
 kmp/local.properties
+.wrangler/
