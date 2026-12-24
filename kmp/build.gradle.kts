@@ -34,6 +34,9 @@ kotlin {
 android {
     namespace = "com.nulljosh.breathe"
     compileSdk = 35
+    // Kotlin Multiplatform keeps the Android sources in androidMain; the Android plugin looks in src/main unless told.
+    sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
+    sourceSets["main"].res.srcDirs("src/androidMain/res")
     defaultConfig {
         applicationId = "com.nulljosh.breathe"   // the same ID as the iPhone and Mac app
         minSdk = 26
