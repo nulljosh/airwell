@@ -34,6 +34,7 @@ Four guided breathing patterns, a circle that expands and contracts on your beha
 |---|---|
 | Web | This repo, deployed to Cloudflare Workers |
 | iOS, macOS | `ios/`, native SwiftUI, xcodegen |
+| Android, Windows, Linux | `kmp/`, one shared Kotlin app, an early version that is not released |
 
 ## Running locally
 

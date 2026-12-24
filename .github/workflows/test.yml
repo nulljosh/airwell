@@ -50,6 +50,8 @@ jobs:
       - run: cd ios && xcodegen generate
       - name: Buy Airwell Pro on an iPhone
         run: |
+          # Some Macs start with no simulators ready, and the test then fails before it begins. Wait for the phone.
+          for _ in $(seq 60); do xcrun simctl list devices available | grep -q "iPhone 17 Pro Max" && break; sleep 5; done
           xcodebuild test -project ios/Airwell.xcodeproj -scheme AirwellPro -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=26.2' -resultBundlePath pro.xcresult ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO -test-timeouts-enabled YES -maximum-test-execution-time-allowance 420 CODE_SIGN_IDENTITY=- > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
           grep -E "Test Case.*(passed|failed)|Executed" build.log | tail -5
       - name: Mac build
@@ -72,6 +74,23 @@ jobs:
         with:
           node-version: 22
       - run: node --test test.mjs
+
+  kotlin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: The shared breathing patterns pass, and Android still builds
+        working-directory: kmp
+        run: |
+          gradle desktopTest assembleDebug --no-daemon --stacktrace
 
   docs:
     runs-on: ubuntu-latest

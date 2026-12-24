@@ -19,7 +19,7 @@ Compared with Breathwrk, iBreathe, Oak, Open, State, The Breathing App, Headspac
 | Home screen widget | iBreathe | L | done, 1.6: small and medium, streak and this week in the app's theme, read from the App Group; iPhone only for now |
 
 ## Native fleet
-- [ ] Later: Android version, as a kmp/ module (covers Windows and Linux desktop too)
+- [ ] Android, Windows and Linux: first version is in `kmp/` (five patterns, four lengths, the circle). Left: build and try it on each, then pause, sound, history, reminders, your own patterns, translations and Reduce Motion
 - [ ] Later: a CLI, breathe along in the terminal
 
 ## Infra
