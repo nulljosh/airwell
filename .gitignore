@@ -3,3 +3,7 @@ ios/*.xcodeproj
 .asc/artifacts/
 .asc/signing/
 __pycache__/
+kmp/.gradle/
+kmp/.kotlin/
+kmp/build/
+kmp/local.properties

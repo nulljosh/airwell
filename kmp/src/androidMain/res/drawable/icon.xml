@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- icon.svg from the top of the repo, as an Android drawing -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <path android:pathData="M224,0H800A224,224 0 0 1 1024,224V800A224,224 0 0 1 800,1024H224A224,224 0 0 1 0,800V224A224,224 0 0 1 224,0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="0"
+                android:endY="1024"
+                android:startColor="#5FB0FF"
+                android:endColor="#1F6FE0" />
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M232,372H596A96,96 0 1 0 500,276M232,540H764A96,96 0 1 1 668,636M232,708H468"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="72"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
