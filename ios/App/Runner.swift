@@ -106,7 +106,9 @@ final class Runner: ObservableObject {
     @Published private(set) var finished: Int?
     @Published private var pausedAt: Date?
     private(set) var pattern: Pattern?
-    private var total: Double = 0
+    /// Set when the session is a guided meditation: its lines show in place of the breath words.
+    private(set) var meditation: Meditation.Guided?
+    private(set) var total: Double = 0
     private var start: Date?
     private var timer: Timer?
     private var lastPhase: Phase?
@@ -125,8 +127,9 @@ final class Runner: ObservableObject {
         return Int((total - left) / pattern.cycle)
     }
 
-    func begin(_ pattern: Pattern, minutes: Int, now: Date = .now) {
+    func begin(_ pattern: Pattern, minutes: Int, now: Date = .now, meditation: Meditation.Guided? = nil) {
         self.pattern = pattern
+        self.meditation = meditation
         total = Double(minutes * 60)
         start = now
         lastPhase = nil
@@ -176,7 +179,7 @@ final class Runner: ObservableObject {
     }
 
     private func finish(seconds: Int, done: Bool) {
-        let name = pattern?.name ?? ""
+        let name = meditation?.name ?? pattern?.name ?? ""
         timer?.invalidate()
         timer = nil
         start = nil

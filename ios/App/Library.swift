@@ -25,6 +25,8 @@ final class Library: ObservableObject {
     @Published var sound: Bool { didSet { defaults.set(sound, forKey: "sound") } }   // 1.3, off until switched on
     @Published var words: Bool { didSet { defaults.set(words, forKey: "words") } }   // a kind line with each breath, off until switched on
     @Published var health: Bool { didSet { defaults.set(health, forKey: "health") } }   // 1.5, Apple Health mindful minutes
+    @Published var meditation: String { didSet { defaults.set(meditation, forKey: "meditation") } }   // Meditation.all's id
+    @Published var meditationMinutes: Int { didSet { defaults.set(meditationMinutes, forKey: "meditationMinutes") } }   // 2, 5 or 10
     @Published var healthDenied = false
     @Published var reminderOn: Bool { didSet { defaults.set(reminderOn, forKey: "reminderOn"); syncReminder() } }
     @Published var reminderTime: Date { didSet { defaults.set(reminderTime, forKey: "reminderTime"); syncReminder() } }
@@ -47,6 +49,8 @@ final class Library: ObservableObject {
         sound = defaults.bool(forKey: "sound")
         words = defaults.bool(forKey: "words")
         health = defaults.bool(forKey: "health")
+        meditation = defaults.string(forKey: "meditation") ?? Meditation.all[0].id
+        meditationMinutes = defaults.object(forKey: "meditationMinutes") as? Int ?? 5
         themeID = defaults.string(forKey: "theme") ?? Palette.night.id
         customTheme = (defaults.data(forKey: "customTheme").flatMap { try? JSONDecoder().decode(Palette.self, from: $0) }) ?? .custom()
         reminderOn = defaults.bool(forKey: "reminderOn")

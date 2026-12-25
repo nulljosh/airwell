@@ -27,11 +27,11 @@ struct SessionView: View {
                     .contentTransition(.opacity)
                     .animation(.smooth(duration: 0.3), value: runner.tick?.phase)
                 Text(timeLeft).font(.headline).monospacedDigit().foregroundStyle(.secondary)
-                if library.words, !pattern.isOpen {   // Open has no breaths to put words to
-                    Text(L(EndingView.lines[runner.breaths % EndingView.lines.count]))
+                if let line = words(pattern) {
+                    Text(L(line))
                         .font(.title3).multilineTextAlignment(.center).lineLimit(2, reservesSpace: true)
                         .contentTransition(.opacity)
-                        .animation(.smooth(duration: 0.3), value: runner.breaths)
+                        .animation(.smooth(duration: 0.3), value: line)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -48,6 +48,13 @@ struct SessionView: View {
             .frame(maxWidth: .infinity)
         }
         .padding(24)
+    }
+
+    /// The line under the timer: the meditation's line, or a breath's word when Words with each breath is on.
+    private func words(_ pattern: Pattern) -> String? {
+        if let meditation = runner.meditation { return meditation.line(left: runner.left, total: runner.total) }
+        guard library.words, !pattern.isOpen else { return nil }   // Open has no breaths to put words to
+        return EndingView.lines[runner.breaths % EndingView.lines.count]
     }
 
     private func circle(_ pattern: Pattern) -> some View {
@@ -93,6 +100,11 @@ struct EndingView: View {
     static let lines = ["This breath is enough.", "I can slow down.", "One thing at a time.",
                         "I am here, and that is enough.", "I can begin again.", "I carry this calm with me."]
 
+    private var name: String {
+        if let meditation = runner.meditation { return L(meditation.name) }
+        return runner.pattern?.title ?? ""
+    }
+
     var body: some View {
         VStack(spacing: 24) {
             GeometryReader { g in
@@ -102,7 +114,7 @@ struct EndingView: View {
                             Text(L(Self.lines[library.records.count % Self.lines.count]))
                                 .font(.largeTitle.weight(.semibold)).multilineTextAlignment(.center)
                                 .accessibilityAddTraits(.isHeader)
-                            Text("\(runner.pattern?.title ?? "") · \(Duration.seconds(seconds).formatted(.units(allowed: [.minutes, .seconds], width: .wide)))" as String)
+                            Text("\(name) · \(Duration.seconds(seconds).formatted(.units(allowed: [.minutes, .seconds], width: .wide)))" as String)
                                 .font(.headline).foregroundStyle(.secondary)
                         }
                         StreakCard()
