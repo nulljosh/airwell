@@ -207,6 +207,12 @@ private func library(_ dir: URL = FileManager.default.temporaryDirectory.appendi
     }
 }
 
+@Test func fourGuidedMeditationsAndTheirFirstLine() {
+    #expect(Meditation.all.map(\.id) == ["body", "count", "kind", "let"])
+    #expect(Meditation.named("kind").line(left: 120, total: 120) == "Think of someone who is easy to love.")
+    #expect(Meditation.named("unknown").id == "body")
+}
+
 @MainActor @Test func peopleFromBeforePlansKeepEverything() {
     for old in ["1.0", "1.2", "1.6", "202612070149", "202612181250"] { #expect(ProPlan.app.hadItBefore(old)) }
     for new in ["1.7", "1.10", "202612181900"] { #expect(!ProPlan.app.hadItBefore(new)) }
