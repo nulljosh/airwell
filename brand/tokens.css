@@ -1,7 +1,11 @@
-/* Airwell brand tokens. The accent is the only colour this app owns; spacing, radii and type come from the shared system. */
+/* Airwell brand tokens: the one blue, and the colours of the dawn in the icon.
+   The scene colours are for art only, never for buttons or text. Spacing, radii and type are in web/tokens.css. */
 :root {
-  --accent: #1f6fe0;
-  --accent-light: #5fb0ff;
-  --accent-deep: #1f6fe0;
-  --accent-ring: color-mix(in srgb, #1f6fe0 30%, transparent);
+  --accent: #0a62d8;
+  --accent-light: #4da3ff;
+  --accent-ring: color-mix(in srgb, #0a62d8 30%, transparent);
+
+  --sky-top: #0b3f9e; --sky-mid: #1f6fe0; --sky-low: #6db4ff;
+  --dawn: #ffd9a0; --horizon: #ffb65c; --sun: #fff6e0; --gold: #ffd28a;
+  --ridge-far: #79b4fb; --ridge-mid: #2f74e0; --ridge-near: #0a3486;
 }

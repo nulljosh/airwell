@@ -3,98 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0a2f7c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a2f7c" media="(prefers-color-scheme: dark)">
 <title>Airwell. A quiet minute for your breath.</title>
-<meta name="description" content="Four guided breathing patterns and a circle that expands and contracts on your behalf. No account, no download, no timer running out on you.">
+<meta name="description" content="Breathe with a circle that does the counting. Free in your browser, and on iPhone and Mac. No account.">
 <meta property="og:title" content="Airwell. A quiet minute for your breath.">
-<meta property="og:description" content="Four guided breathing patterns and a circle that expands and contracts on your behalf. No account, no download, no timer running out on you.">
-<meta property="og:image" content="https://airwell.jaybulb.com/og.png?v=2">
+<meta property="og:description" content="Breathe with a circle that does the counting. Free in your browser, and on iPhone and Mac. No account.">
+<meta property="og:image" content="https://airwell.jaybulb.com/og.png?v=3">
 <meta property="og:url" content="https://airwell.jaybulb.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://airwell.jaybulb.com/og.png?v=2">
+<meta name="twitter:image" content="https://airwell.jaybulb.com/og.png?v=3">
 <meta name="apple-itunes-app" content="app-id=6810806058">
 <link rel="canonical" href="https://airwell.jaybulb.com/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="landing.css">
-<link rel="stylesheet" href="hero.css?v=5">
-<script src="landing.js" defer></script>
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-
-<div class="appbanner" id="appbanner" hidden>
-  <img src="icon.svg" alt="" width="36" height="36">
-  <p><b>Airwell for iPhone, iPad and Mac</b><span>Taps on every turn, a streak and a daily nudge.</span></p>
-  <a class="appbanner-get" href="https://apps.apple.com/app/id6810806058">Download on the App Store</a>
-  <button class="appbanner-x" type="button" aria-label="Dismiss">&times;</button>
-</div>
-<script>/* own banner everywhere except iOS Safari, which shows Apple's Smart App Banner */(()=>{const b=document.getElementById('appbanner'),u=navigator.userAgent;let off=false;try{off=localStorage.getItem('aw-banner')==='off'}catch(e){}if(off||(/iP(hone|ad|od)/.test(u)&&!/CriOS|FxiOS|EdgiOS/.test(u)))return;b.hidden=false;b.querySelector('.appbanner-x').onclick=()=>{b.hidden=true;try{localStorage.setItem('aw-banner','off')}catch(e){}}})()</script>
-<header class="nav" aria-label="Site">
-  <nav class="nav-links" aria-label="Main">
-    <a href="#features">Features</a>
-    <a href="/app/">App</a>
-  </nav>
-  <a class="nav-brand" href="#top" aria-label="Airwell home"><img src="icon.svg" alt="" width="28" height="28"><span>Airwell</span></a>
-  <div class="nav-end">
-    <a class="nav-get" href="support.html">Support</a>
-    <a class="btn btn-solid" href="/app/">Breathe</a>
+<nav class="bar" aria-label="Main">
+  <a class="brand" href="#top"><img src="icon.svg?v=3" alt="" width="24" height="24">Airwell</a>
+  <a class="link" href="#patterns">Patterns</a>
+  <a class="link" href="#pro">Pro</a>
+  <a class="link" href="#faq">FAQ</a>
+  <a class="get" href="https://apps.apple.com/app/id6810806058">Get the app</a>
+</nav>
+<main id="top">
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle class="sun-ring" cx="780" cy="756" r="210" fill="none" stroke="#fff6e0" stroke-opacity=".5" stroke-width="3"/>
+    <circle cx="780" cy="756" r="120" fill="#fff6e0"/>
+    <path class="ridge" d="M-60 726C200 790 460 800 700 740S1180 650 1500 710V900H-60Z" fill="#79b4fb"/>
+    <path class="ridge b" d="M-60 802C240 836 520 866 820 808S1240 740 1500 778V900H-60Z" fill="#2f74e0"/>
+    <path class="ridge c" d="M-60 868C300 880 600 906 900 866S1300 832 1500 850V900H-60Z" fill="#0a3486"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>A quiet minute<span>for your breath.</span></h1>
+      <p class="lead">Pick a pattern, press start and follow the circle. Airwell does the counting. Free, with no account.</p>
+      <div class="cta">
+        <a class="pill solid" href="/app/">Start breathing</a>
+        <a class="pill glass" href="https://apps.apple.com/app/id6810806058">Download on the App Store</a>
+      </div>
+    </div>
+    <div class="window">
+      <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Airwell</span></div>
+      <iframe src="/app/?embed" title="Airwell, the breathing app, running here"></iframe>
+    </div>
   </div>
 </header>
 
-<!-- Art, dithered to halftone dots by hand from public domain paintings via Wikimedia Commons: Sandro Botticelli,
-     The Birth of Venus (Zephyr and Aura, Uffizi), Claude Monet, Impression, Sunrise (Musee Marmottan Monet),
-     Katsushika Hokusai, Fine Wind, Clear Morning and The Great Wave off Kanagawa. -->
-<main id="top">
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true" inert><div class="awall" id="awall"></div></div>
-  <div class="wrap center hero-copy">
-    <p class="label">Airwell, guided breathing</p>
-    <h1 class="hero-h1">A quiet minute for your breath.</h1>
-    <p class="lead">Four breathing patterns and a circle to follow. No account, no download, just breathe.</p>
-    <div class="cta">
-      <a class="btn btn-solid" href="/app/">Start breathing</a>
-      <a class="btn btn-ghost" href="https://github.com/nulljosh/airwell">Source</a>
+<section class="sec alt" id="patterns">
+  <div class="wrap">
+    <h2>Four ways to breathe.</h2>
+    <p class="intro">Each line is one breath: up is in, flat is hold, down is out. Or make your own.</p>
+    <div class="cards">
+<article class="card"><svg viewBox="0 0 240 72" aria-hidden="true"><path d="M4 60 L62.0 12 L120.0 12 L178.0 60 L236.0 60" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Box</h3><p>Steady focus.</p><p class="count">In 4, hold 4, out 4, hold 4</p></article>
+<article class="card"><svg viewBox="0 0 240 72" aria-hidden="true"><path d="M4 60 L52.8 12 L138.3 12 L236.0 60" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>4-7-8</h3><p>Winding down for sleep.</p><p class="count">In 4, hold 7, out 8</p></article>
+<article class="card"><svg viewBox="0 0 240 72" aria-hidden="true"><path d="M4 60 L96.8 12 L236.0 60" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Relax</h3><p>Letting go of tension.</p><p class="count">In 4, out 6</p></article>
+<article class="card"><svg viewBox="0 0 240 72" aria-hidden="true"><path d="M4 60 L120.0 12 L236.0 60" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Coherent</h3><p>An even, balanced breath.</p><p class="count">In 5, out 5</p></article>
     </div>
-    <p class="fine">Free. No account.</p>
   </div>
-
 </section>
 
-
-<section class="show reveal" id="features">
-  <div class="shot" aria-label="A sample round of box breathing: in 4, hold 4, out 4, hold 4">
-    <div class="shot-ring" aria-hidden="true"><span>Inhale</span></div>
-    <p class="shot-num">4<i>·</i>4<i>·</i>4<i>·</i>4</p>
-    <p class="shot-cap">Box breathing. In, hold, out, hold.</p>
+<section class="sec" id="pro">
+  <div class="wrap">
+    <h2>Free. Pro if you want it.</h2>
+    <p class="intro">Breathing never costs anything. Pro is for making Airwell your own.</p>
+    <div class="plans">
+      <div class="plan"><b>Free</b><small>Web, iPhone and Mac</small>
+        <ul><li>Every built-in pattern and meditation</li><li>One pattern of your own</li><li>History, streaks, widget and reminders</li><li>Sound, taps and Apple Health</li></ul>
+        <a class="pill plain" href="/app/">Start breathing</a></div>
+      <div class="plan"><b>$1.99 a month</b><small>or $14.99 a year, after 3 free days</small>
+        <ul><li>Everything in Free</li><li>As many patterns of your own as you like</li><li>A theme you design, colour by colour</li></ul>
+        <a class="pill blue" href="https://apps.apple.com/app/id6810806058">Get the app</a></div>
+    </div>
+    <p class="fine">Airwell Pro, and meditations in the app, arrive with version 1.7. Prices in US dollars and vary by country. It renews until you cancel in your App Store settings. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a> &middot; <a href="privacy.html">Privacy</a></p>
   </div>
-  <ul class="says">
-    <li><b>Four patterns, or your own.</b> Box, 4-7-8, Relax and Coherent.</li>
-    <li><b>Felt, not watched.</b> On iPhone a soft tap marks each turn.</li>
-    <li><b>Nothing leaves.</b> No account, no tracking. History stays on your device.</li>
-  </ul>
-  <p class="where" id="get">Free on the web. iPhone, iPad and Mac on the <a href="https://apps.apple.com/app/id6810806058">App Store</a>. <a href="/app/">Start breathing &rarr;</a></p>
 </section>
 
-<section class="faq" id="faq"><style>.faq{max-width:720px;margin:0 auto;padding:64px 20px}.faq h2{font-size:28px;line-height:1.2;font-weight:600;margin:0 0 20px}.faq details{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:16px 0}.faq details:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";opacity:.6}.faq details[open] summary::after{content:"\2212"}.faq p{margin:12px 0 0;opacity:.75;line-height:1.5}</style><h2>FAQ</h2><details><summary>What is Airwell?</summary><p>A guided breathing app. You get four patterns (box, 4-7-8, relax and coherent), or your own, and a circle that expands and contracts so you just follow it.</p></details><details><summary>Do I need an account?</summary><p>No. Airwell has no account and no tracking. Your history stays on your device.</p></details><details><summary>Where does it run?</summary><p>Free in any browser. There is also an iPhone, iPad and Mac app on the App Store, with a tap on every turn of the breath.</p></details><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Airwell?", "acceptedAnswer": {"@type": "Answer", "text": "A guided breathing app. You get four patterns (box, 4-7-8, relax and coherent), or your own, and a circle that expands and contracts so you just follow it."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Airwell has no account and no tracking. Your history stays on your device."}}, {"@type": "Question", "name": "Where does it run?", "acceptedAnswer": {"@type": "Answer", "text": "Free in any browser. There is also an iPhone, iPad and Mac app on the App Store, with a tap on every turn of the breath."}}]}</script></section>
+<section class="sec alt" id="faq">
+  <div class="wrap">
+    <h2>Questions.</h2>
+    <div class="faq">
+<details><summary>What is Airwell?</summary><p>A breathing app. Pick a pattern, press start and breathe with the circle. It does the counting.</p></details>
+<details><summary>Do I need an account?</summary><p>No. There is no account, and your history stays on your device.</p></details>
+<details><summary>Where does it run?</summary><p>Free in any browser, and as an app for iPhone and Mac on the App Store. The app needs iOS 26 or macOS 26.</p></details>
+<details><summary>Is it free?</summary><p>Yes. The web version and every built-in pattern are free. Airwell Pro, coming in version 1.7, is an optional subscription in the app.</p></details>
+<details><summary>What does Airwell Pro add?</summary><p>As many patterns of your own as you like after the first one, and a colour theme you design. It arrives in version 1.7. If you had Airwell before Pro, you keep everything.</p></details>
+<details><summary>Is this medical advice?</summary><p>No. Breathe at a pace that is comfortable, and stop if you feel dizzy.</p></details>
+    </div>
+  </div>
+</section>
 </main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Airwell?", "acceptedAnswer": {"@type": "Answer", "text": "A breathing app. Pick a pattern, press start and breathe with the circle. It does the counting."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no account, and your history stays on your device."}}, {"@type": "Question", "name": "Where does it run?", "acceptedAnswer": {"@type": "Answer", "text": "Free in any browser, and as an app for iPhone and Mac on the App Store. The app needs iOS 26 or macOS 26."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The web version and every built-in pattern are free. Airwell Pro, coming in version 1.7, is an optional subscription in the app."}}, {"@type": "Question", "name": "What does Airwell Pro add?", "acceptedAnswer": {"@type": "Answer", "text": "As many patterns of your own as you like after the first one, and a colour theme you design. It arrives in version 1.7. If you had Airwell before Pro, you keep everything."}}, {"@type": "Question", "name": "Is this medical advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Breathe at a pace that is comfortable, and stop if you feel dizzy."}}]}</script>
 
-<footer class="foot">
-  <div class="foot-top">
-    <div class="foot-brand"><img src="icon.svg" alt="" width="40" height="40"><b>Airwell</b><p>A quiet minute for your breath.</p></div>
-    <nav class="foot-cols" aria-label="Footer">
-      <div><p class="label">Airwell</p><a href="/app/">Breathe</a><a href="#features">Features</a><a href="https://apps.apple.com/app/id6810806058">App Store</a><a href="support.html">Support</a></div>
-      <div><p class="label">Source</p><a href="https://github.com/nulljosh/airwell">GitHub</a><a href="https://github.com/nulljosh/airwell/blob/main/WHITEPAPER.md">Whitepaper</a><a href="privacy.html">Privacy</a></div>
-      <div><p class="label">More</p><a href="mailto:info@jaybulb.com?subject=Airwell">Feedback</a><a href="https://jaybulb.com">More apps</a><a href="#top">Back to top</a></div>
-    </nav>
+<footer>
+  <svg viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40C200 80 460 84 700 46S1180 0 1440 30V96H0Z" fill="#79b4fb"/>
+    <path d="M0 62C240 80 520 96 820 66S1240 30 1440 52V96H0Z" fill="#2f74e0"/>
+    <path d="M0 84C300 88 600 100 900 82S1300 66 1440 74V96H0Z" fill="#0a3486"/>
+  </svg>
+  <div class="wrap foot">
+    <p>&copy; 2026 Joshua Trommel &middot; MIT License</p>
+    <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="brand/">Brand</a><a href="https://github.com/nulljosh/airwell">GitHub</a><a href="mailto:info@jaybulb.com?subject=Airwell">Feedback</a><a href="https://jaybulb.com">More apps</a></nav>
   </div>
-  <div class="word-band" aria-hidden="true"><canvas class="word-canvas"></canvas></div>
-  <p class="legal">&copy; 2026 Joshua Trommel &middot; MIT License &middot; <a href="privacy.html">Privacy</a></p>
 </footer>
-
-<script src="footer-band.js" defer></script>
-<script src="hero.js?v=3" defer></script>
 </body>
 </html>

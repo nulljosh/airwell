@@ -23,7 +23,7 @@
   :root { --band: #0a3fa0; --band-sub: #c9d9fa; --band-art: #6f9fe8; --frame: #1f5fd0; --btn: #1f6fe0; --accent: #4c9bff; }
 }
 
-/* Halftone art: each image is a dot mask (art/*.png, dithered from public domain paintings), tinted with --band-art */
+/* The band behind the web app */
 .art { position: relative; overflow: hidden; background: var(--grain), var(--band); }
 .art::before { content: ""; position: absolute; inset: 0; background: var(--band-art); -webkit-mask: var(--img) center / cover no-repeat; mask: var(--img) center / cover no-repeat; }
 * { box-sizing: border-box; margin: 0; }
@@ -54,7 +54,6 @@ h3 { font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -.02e
 .nav-links a, .nav-get { text-decoration: none; color: var(--sub); }
 .nav-links a:hover, .nav-get:hover { color: var(--text); }
 .nav-end { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: var(--sp-5); }
-@media (min-width: 900px) { body::after { content: ""; position: fixed; inset: 0; border-inline: 4px solid var(--frame); pointer-events: none; z-index: 30; } }
 
 .hero { padding: var(--sp-9) 0 var(--sp-8); }
 .lead { max-width: 560px; margin: var(--sp-6) auto 0; color: var(--sub); }
@@ -66,7 +65,7 @@ h3 { font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -.02e
 .demo-wrap { margin: var(--sp-8) clamp(0px, 3vw, 44px) 0; }
 .stage { position: relative; overflow: hidden; background: var(--grain), var(--band); padding: clamp(24px, 6vw, 96px) clamp(12px, 7vw, 128px); }
 .stage-art { position: absolute; inset: 0; }
-.tool { position: relative; max-width: 560px; margin: 0 auto; padding: var(--sp-6) var(--sp-5); border-radius: 4px; background: var(--bg); box-shadow: 0 24px 64px rgba(0, 0, 0, .28); text-align: center; }
+.tool { position: relative; max-width: 560px; margin: 0 auto; padding: var(--sp-6) var(--sp-5); border-radius: 28px; background: var(--bg); box-shadow: 0 24px 64px rgba(0, 0, 0, .28); text-align: center; }
 .demo-hint { margin-top: var(--sp-3); font-size: var(--size-footnote); color: var(--sub); text-align: center; }
 
 /* the breather itself */
