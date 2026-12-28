@@ -114,3 +114,12 @@ footer a:hover { text-decoration: underline; }
   .shots figure { flex: 0 0 72%; width: auto; scroll-snap-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .sun-ring, .ridge { animation: none; } }
+
+/* footer, after Joshua Tree's: seal and headline, then the link columns */
+.foot-story { display: grid; grid-template-columns: 72px 1fr; gap: 32px; align-items: center; max-width: 1120px; margin: 0 auto; padding: 0 24px 56px; text-align: left; }
+.foot-story img { width: 72px; height: 72px; border-radius: 22%; }
+.foot-story h2 { margin: 0 0 12px; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -.045em; text-align: left; color: inherit; }
+.foot-story p { margin: 0; max-width: 60ch; font-size: 17px; line-height: 1.5; opacity: .75; }
+footer .foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; }
+@media (max-width: 700px) { .foot-story { grid-template-columns: 1fr; gap: 24px; } .foot-story img { width: 56px; height: 56px; } }
+footer .wrap.foot { display: block; }
