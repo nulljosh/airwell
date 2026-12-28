@@ -1,33 +1,34 @@
-# Airwell brand kit and design system
+# Airwell brand kit
 
-Airwell is a quiet breathing timer. The mark is three lines of moving air.
+Airwell is a quiet minute for your breath. Its picture is dawn: a low sun, one breath ring, three ridges of morning air.
+The page version of this kit is `web/brand/index.html` (airwell.jaybulb.com/brand).
 
-## The mark
-One bold flat white glyph on an accent gradient tile. No text, no outline, no emblem.
-
-- `../Airwell.icon` is the source of truth (Icon Composer). Light and dark fills are set in it.
-- `../icon.svg` is the flat copy for READMEs (shown at 80 px). `icon-1024.png` is the App Store icon, no alpha.
-- `mark.svg` is the glyph alone in `currentColor` for your own background.
-- Clear space equal to the width of the glyph's thickest stroke. Smallest size 16 px.
+## Icon and mark
+- The icon is the dawn scene with the white wind mark. `python3 scripts/make_icon.py` draws every SVG copy; change the drawing there.
+- PNG copies (App Store, Mac, touch icon, `Airwell.icon`) are rendered from `brand/icon-tile.svg` at 1024. Mac copies are rounded with a 100 px margin; the iPhone one is square with no alpha.
+- `mark.svg` is the wind mark alone in `currentColor`, for one-ink use.
+- Clear space: one stroke width. Smallest size 16 px. No text on the icon.
 
 ## Colour
 | Role | Value |
 |---|---|
-| Accent | `#1f6fe0` |
-| Gradient top | `#5fb0ff` |
+| Accent (actions, links) | `#0a62d8`, dark mode `#4da3ff` |
+| Sky | `#0b3f9e` `#1f6fe0` `#6db4ff` |
+| Dawn and sun | `#ffd9a0` `#ffb65c` `#fff6e0`, gold `#ffd28a` |
+| Ridges | `#79b4fb` `#2f74e0` `#0a3486` |
 | Text | `#1d1d1f` light, `#f5f5f7` dark |
 | Background | `#ffffff` light, `#000000` dark |
-| Surface | `#f5f5f7` light, `#1c1c1e` dark |
 
-The accent is for actions, links and the icon. Never brown, beige, purple or teal.
+Gold and dawn belong to the art and to large words over the dark sky, never to buttons. No beige, brown or purple.
 
-## Type
-The system font: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Lato, "Helvetica Neue", Helvetica, Arial, sans-serif`. Scale 34/41 bold, 22/28, 17/24, 15/20, 13/18.
+## Type and shape
+- The system font. Scale 34/41 bold, 22/28, 17/24, 15/20, 13/18; headlines on the site go up to 80.
+- Space on the 8 point grid: 4, 8, 12, 16, 24, 32, 48, 64, 96.
+- Radii: cards 28, windows 20, controls fully round, icon 22.5 percent.
+- Controls are 48 points tall. Focus is a 4 point ring of the accent.
 
-## Space and shape
-- Space on the 8 point grid: 4, 8, 12, 16, 24, 32, 48. Side margin 20. Reading column 680.
-- Radii: cards 28, grouped lists 20, controls fully round, icon 22 percent.
-- Controls are 48 points tall capsules, one height in a row. Focus is a 4 point ring at 30 percent accent.
-- Motion is 0.2 s ease and honours reduced motion.
+## Motion
+The sun ring breathes in box time: 4 in, 4 hold, 4 out, 4 hold. Ridges drift slowly. Both stop under reduced motion.
 
-`tokens.css` holds the app's accent. Everything else comes from the shared token file.
+## Words
+Plain and calm. "A quiet minute for your breath." Say what happens: "a circle does the counting". No health claims.

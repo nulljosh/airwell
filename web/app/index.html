@@ -8,7 +8,7 @@
 <title>Breathe. Airwell</title>
 <meta name="description" content="Follow the circle, with a few kind words if you like, or sit with a short meditation.">
 <link rel="canonical" href="https://airwell.jaybulb.com/app/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/landing.css">
@@ -28,15 +28,30 @@
   .lengths { margin-bottom: 24px; }
   .lengths button { min-width: 72px; }
   @media (max-width: 480px) { .controls button { padding: 0 16px; white-space: nowrap; } .lengths.presets { grid-template-columns: repeat(3, 1fr); } .lengths button { min-width: 0; } }
+  .stage { background: #1f6fe0; }
+  .stage-art { background: url(/dawn.svg) center bottom / cover; }
+  /* Inside the landing page's window: just the breather, no bar, no art. */
+  html.embed .app-bar, html.embed .stage-art { display: none; }
+  html.embed, html.embed body { background: var(--bg); }
+  html.embed .stage { background: none; padding: 0; }
+  html.embed .tool { box-shadow: none; padding: 16px; width: 100%; }
+  html.embed .stage { display: block; min-height: 0; margin: 0; }
+  html.embed .presets { margin-bottom: 12px; }
+  html.embed .presets button { height: 40px; }
+  html.embed .breath { width: 208px; height: 208px; margin-bottom: 8px; }
+  html.embed .modes { margin-bottom: 12px; }
+  html.embed .reps { margin-bottom: 12px; }
+  html.embed .custom { margin-top: 8px; }
 </style>
+<script>if (/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
 </head>
 <body>
 <nav class="app-bar" aria-label="App">
-  <a href="/" aria-label="Airwell home"><img src="/icon.svg" alt="" width="28" height="28"><span>Airwell</span></a>
+  <a href="/" aria-label="Airwell home"><img src="/icon.svg?v=3" alt="" width="28" height="28"><span>Airwell</span></a>
   <a class="back" href="https://apps.apple.com/app/id6810806058">Get the app</a>
 </nav>
 <main class="stage">
-  <div class="art stage-art" style="--img: url(/art/monet.png)" aria-hidden="true"></div>
+  <div class="stage-art" aria-hidden="true"></div>
       <div class="tool" id="tool">
         <div class="modes" role="group" aria-label="What to do">
           <button id="modeBreathe" aria-pressed="true">Breathe</button>
