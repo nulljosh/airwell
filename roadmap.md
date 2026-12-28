@@ -6,7 +6,7 @@
 - 1.1 is live on iPhone and Mac. Product Hunt from launch/producthunt.md.
 - 1.2 (build 202612070149) submitted for iPhone and Mac on 2026-12-07. Goes live by itself when approved. Store screenshots still show 1.1, refresh them with the next version.
 
-- [ ] 1.7 Airwell Pro: built; submit after 1.6 is approved, in its turn (one submission a week)
+- [ ] 1.7 Airwell Pro: 1.6 is live, so it is next. Joshua said yes on 2026-12-28. The weekly check was full that day, so not before about 2027-01-04 (`week_gate.py` decides)
 
 ## UI gap matrix (mobbin, 2026-12-07)
 Compared with Breathwrk, iBreathe, Oak, Open, State, The Breathing App, Headspace, Calm. One row at a time, until empty.
