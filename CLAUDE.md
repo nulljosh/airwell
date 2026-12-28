@@ -4,7 +4,7 @@ v1.0 (native rewrite, resubmitted 2026-10-03; ASC version string stays 1.0, bump
 Guided breathing, `airwell.jaybulb.com`. One static page: four presets (Box, 4-7-8, Relax, Coherent) driving a CSS-transitioned circle. No backend, no build step.
 
 ## Stack
-- `web/index.html` + `home.css`: the landing. A dawn scene with the real app running in a window (`/app/?embed`), then patterns, real iPhone pictures (`web/shots/`), Free and Pro, FAQ. `web/app/index.html` is the web app (breather JS inline; phase timings in the `pattern` array). `landing.css` styles the web app only. Brand kit: `brand/BRAND.md`, page at `web/brand/`. Icon drawing: `scripts/make_icon.py`.
+- `web/index.html` + `home.css`: the landing. A dawn scene with the real app running in a window (`/app/?embed`), then patterns, Free and Pro, FAQ, and the footer every Jaybulb page has (link columns, then the engraved band in `footer-band.js`: keep it). `web/app/index.html` is the web app (breather JS inline; phase timings in the `pattern` array). `landing.css` styles the web app only. Brand kit: `brand/BRAND.md`, page at `web/brand/`. Icon drawing: `scripts/make_icon.py`.
 - Cloudflare Worker, static assets only (`[assets] directory = "web"` in `wrangler.toml`), no worker.js — deploy is `npx wrangler deploy`.
 
 ## Structure
