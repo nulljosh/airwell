@@ -78,12 +78,24 @@ h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.07; letter-spacing: -.0
 .faq details[open] summary::after { content: "\2212"; }
 .faq p { margin-top: var(--s3); color: var(--text2); }
 
-footer { position: relative; isolation: isolate; color: #fff; background: #0a3486; padding: var(--s7) 0 var(--s6); margin-top: var(--s9); font-size: 15px; }
+footer { position: relative; isolation: isolate; color: #fff; background: #0a3486; padding: var(--s7) 0 var(--s4); margin-top: var(--s9); font-size: 15px; }
 footer svg { position: absolute; left: 0; right: 0; bottom: 100%; width: 100%; height: 96px; margin-bottom: -1px; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s6); }
-.foot nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
-.foot a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
-.foot a:hover { text-decoration: underline; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s7); }
+.foot-brand { display: grid; gap: var(--s2); align-content: start; }
+.foot-brand img { border-radius: 22%; }
+.foot-brand b { font-size: 36px; line-height: 40px; letter-spacing: -.03em; }
+.foot-brand p { color: rgba(255,255,255,.75); }
+.foot-cols { display: flex; flex-wrap: wrap; gap: var(--s6) var(--s8); }
+.foot-cols div { display: grid; align-content: start; justify-items: start; }
+.foot-cols p { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.65); margin-bottom: var(--s2); }
+footer a { text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+.foot-cols a { min-height: 44px; display: inline-flex; align-items: center; }
+.legal { margin-top: var(--s2); padding: 0 var(--s4); text-align: center; font-size: 13px; line-height: 18px; color: rgba(255,255,255,.7); }
+.legal a { text-decoration: underline; }
+/* The engraved band every Jaybulb page ends on: Airwell's own things, cut in thin rules */
+.word-band { color: #9ccbff; position: relative; height: clamp(150px, 16vw, 240px); margin-top: var(--s6); overflow: hidden; }
+.word-band canvas { display: block; width: 100%; height: 100%; }
 
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: var(--s7); }

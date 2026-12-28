@@ -106,9 +106,16 @@
     <path d="M0 84C300 88 600 100 900 82S1300 66 1440 74V96H0Z" fill="#0a3486"/>
   </svg>
   <div class="wrap foot">
-    <p>&copy; 2026 Joshua Trommel &middot; MIT License</p>
-    <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="brand/">Brand</a><a href="https://github.com/nulljosh/airwell">GitHub</a><a href="mailto:info@jaybulb.com?subject=Airwell">Feedback</a><a href="https://jaybulb.com">More apps</a></nav>
+    <div class="foot-brand"><img src="icon.svg?v=3" alt="" width="40" height="40"><b>Airwell</b><p>A quiet minute for your breath.</p></div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p>Airwell</p><a href="app/">Breathe</a><a href="#patterns">Patterns</a><a href="https://apps.apple.com/app/id6810806058">App Store</a><a href="support.html">Support</a></div>
+      <div><p>Source</p><a href="https://github.com/nulljosh/airwell">GitHub</a><a href="https://github.com/nulljosh/airwell/blob/main/WHITEPAPER.md">Whitepaper</a><a href="brand/">Brand</a></div>
+      <div><p>More</p><a href="mailto:info@jaybulb.com?subject=Airwell">Feedback</a><a href="https://jaybulb.com">More apps</a><a href="#top">Back to top</a></div>
+    </nav>
   </div>
+  <div class="word-band" aria-hidden="true"><canvas></canvas></div>
+  <p class="legal">&copy; 2026 Joshua Trommel &middot; MIT License &middot; <a href="privacy.html">Privacy</a></p>
 </footer>
+<script src="footer-band.js" defer></script>
 </body>
 </html>
