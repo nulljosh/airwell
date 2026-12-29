@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 @main
@@ -24,6 +25,7 @@ struct RootView: View {
     @EnvironmentObject var runner: Runner
     @Environment(\.palette) private var palette
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
     @ObservedObject private var pro = ProStore.shared
     @State private var tab = UserDefaults.standard.integer(forKey: "tab") // launch argument, for screenshots
     @AppStorage("hasSeenWelcome") private var hasSeenWelcome = false
@@ -54,6 +56,9 @@ struct RootView: View {
         .proPlans($pro.showingPlans)
         .animation(.smooth, value: library.themeID)
         .animation(.smooth(duration: 0.5), value: runner.active)
+        .onChange(of: runner.finished) { ended, now in
+            if ended != nil && now == nil { askForRating() }   // the ending screen was just closed
+        }
         .sensoryFeedback(trigger: runner.running) { _, running in library.haptics && running ? .impact(weight: .medium) : nil }
         #if os(iOS)
         .onChange(of: scenePhase) { _, phase in if phase == .background { runner.pause() } }
@@ -76,6 +81,21 @@ struct RootView: View {
             let demo = UserDefaults.standard.double(forKey: "demo")
             if demo > 0 { runner.begin(library.selected, minutes: 1, now: .now - demo) }
             #endif
+        }
+    }
+
+    /// Let the main screen settle, then show Apple's rating sheet.
+    private func askForRating() {
+        let defaults = UserDefaults.standard
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+        guard defaults.double(forKey: "demo") == 0,   // never while screenshots are being taken
+              RatingPrompt.shouldAsk(sessions: library.records.count, askedVersion: defaults.string(forKey: RatingPrompt.askedKey), version: version)
+        else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1))
+            guard !runner.active, !pro.showingPlans else { return }
+            defaults.set(version, forKey: RatingPrompt.askedKey)
+            requestReview()
         }
     }
 }
