@@ -56,9 +56,14 @@ final class Library: ObservableObject {
         reminderOn = defaults.bool(forKey: "reminderOn")
         reminderTime = defaults.object(forKey: "reminderTime") as? Date
             ?? Calendar.current.date(from: DateComponents(hour: 20, minute: 0))!
-        if let data = try? Data(contentsOf: file), let saved = try? JSONDecoder().decode(Saved.self, from: data) {
-            custom = saved.custom
-            records = saved.records
+        if let data = try? Data(contentsOf: file) {
+            if let saved = try? JSONDecoder().decode(Saved.self, from: data) {
+                custom = saved.custom
+                records = saved.records
+            } else {
+                // Keep a copy of a file we cannot read, so the next save cannot destroy it.
+                try? FileManager.default.copyItem(at: file, to: file.appendingPathExtension("unreadable-\(Int(Date().timeIntervalSince1970))"))
+            }
         }
     }
 
