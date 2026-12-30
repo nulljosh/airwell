@@ -13,9 +13,17 @@ struct AirwellApp: App {
                 .environmentObject(runner)
                 .environment(\.palette, library.palette)
                 .preferredColorScheme(library.palette.isDark ? .dark : .light)
+                #if os(macOS)
+                .frame(minWidth: 760, minHeight: 560)
+                #endif
         }
         #if os(macOS)
-        .defaultSize(width: 480, height: 760)
+        .defaultSize(width: 900, height: 640)
+        .windowResizability(.contentMinSize)
+        .commands {
+            CommandGroup(replacing: .newItem) {}   // one session, one window
+            PageCommands()
+        }
         #endif
     }
 }
@@ -30,11 +38,22 @@ struct RootView: View {
     @State private var tab = UserDefaults.standard.integer(forKey: "tab") // launch argument, for screenshots
     @AppStorage("hasSeenWelcome") private var hasSeenWelcome = false
 
+    #if os(macOS)
+    static let isMac = true
+    #else
+    static let isMac = false
+    #endif
+
     var body: some View {
         ZStack {
             if runner.active {
                 SessionView().transition(.opacity)
-            } else {
+            } else if hasSeenWelcome || !Self.isMac {
+                #if os(macOS)
+                MacTabs(tab: $tab)
+                    .focusedSceneValue(\.page, $tab)
+                    .transition(.opacity)
+                #else
                 TabView(selection: $tab) {
                     Tab("Breathe", systemImage: "wind", value: 0) { BreatheView() }
                     Tab("Patterns", systemImage: "waveform.path", value: 1) { PatternsView() }
@@ -43,6 +62,7 @@ struct RootView: View {
                 }
                 .tint(palette.breath.color)
                 .transition(.opacity)
+                #endif
             }
             #if DEBUG && os(iOS)
             if UserDefaults.standard.bool(forKey: "widgets") { WidgetGallery().zIndex(2) }   // screenshots: `-widgets YES`
@@ -79,7 +99,8 @@ struct RootView: View {
             #if DEBUG
             // Screenshots: `-demo 12` opens twelve seconds into a one minute session.
             let demo = UserDefaults.standard.double(forKey: "demo")
-            if demo > 0 { runner.begin(library.selected, minutes: 1, now: .now - demo) }
+            let guided = UserDefaults.standard.bool(forKey: "meditate") ? Meditation.named(library.meditation) : nil
+            if demo > 0 { runner.begin(guided == nil ? library.selected : Pattern.presets.last!, minutes: 1, now: .now - demo, meditation: guided) }
             #endif
         }
     }
@@ -99,6 +120,70 @@ struct RootView: View {
         }
     }
 }
+
+#if os(macOS)
+extension FocusedValues {
+    @Entry var page: Binding<Int>?
+}
+
+/// The same pages from the menu bar: ⌘1 to ⌘3 in View, and Settings… with ⌘, in the app menu.
+private struct PageCommands: Commands {
+    @FocusedBinding(\.page) private var page
+
+    var body: some Commands {
+        CommandGroup(replacing: .appSettings) {
+            Button("Settings…") { page = 3 }.keyboardShortcut(",").disabled(page == nil)
+        }
+        CommandGroup(before: .toolbar) {
+            Button("Breathe") { page = 0 }.keyboardShortcut("1").disabled(page == nil)
+            Button("Patterns") { page = 1 }.keyboardShortcut("2").disabled(page == nil)
+            Button("Progress") { page = 2 }.keyboardShortcut("3").disabled(page == nil)
+            Divider()
+        }
+    }
+}
+
+/// The Mac's four pages with their switcher along the bottom.
+private struct MacTabs: View {
+    @Environment(\.palette) private var palette
+    @Binding var tab: Int
+
+    private let items: [(title: LocalizedStringKey, symbol: String)] =
+        [("Breathe", "wind"), ("Patterns", "waveform.path"), ("Progress", "flame"), ("Settings", "gearshape")]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Group {
+                switch tab {
+                case 1: PatternsView()
+                case 2: ProgressTab()
+                case 3: SettingsView()
+                default: BreatheView().navigationTitle("Airwell")
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            Divider()
+            HStack(spacing: 4) {
+                ForEach(items.indices, id: \.self) { i in
+                    Button { tab = i } label: {
+                        Label(items[i].title, systemImage: items[i].symbol)
+                            .frame(width: 112, height: 28)
+                        .foregroundStyle(tab == i ? palette.breath.color : .secondary)
+                        .background(Color.primary.opacity(tab == i ? 0.08 : 0), in: RoundedRectangle(cornerRadius: 7))
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(tab == i ? .isSelected : [])
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(8)
+            .background(.bar)
+        }
+        .background(palette.background.color)
+    }
+}
+#endif
 
 /// First launch only: the Stocks-style welcome. One screen, one button.
 struct WelcomeView: View {
@@ -125,21 +210,18 @@ struct WelcomeView: View {
                         }
                     }
                     .padding(.top, 96)
-                    .frame(maxWidth: 520, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 Label("Everything stays on this device. No account, no tracking.", systemImage: "lock.fill")
                     .font(.footnote).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                Button(action: onContinue) {
-                    Text("Continue").font(.headline).frame(maxWidth: .infinity, minHeight: 50)
-                        .foregroundStyle(palette.accent.ink.color)
-                }
-                .buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
-                .tint(palette.accent.color)
-                .padding(.bottom, 8)
-                .frame(maxWidth: 520)
+                MainButton(title: "Continue", action: onContinue)
+                    .padding(.bottom, 8)
+                    .frame(maxWidth: .infinity)
             }
+            .frame(maxWidth: 520)
             .padding(.horizontal, 32)
         }
     }

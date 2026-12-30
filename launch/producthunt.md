@@ -17,7 +17,7 @@ So it is one moving circle. It grows on the inhale, holds, shrinks on the exhale
 
 What is in it: four built-in patterns and your own, a quiet open timer, a widget, Apple Health, a streak so you can see the days add up, a daily reminder, and themes. It speaks English, Spanish, French, German, Italian, Portuguese, Japanese, Korean, Chinese (both), Russian and Arabic. VoiceOver announces each phase, Dynamic Type scales, and Reduce Motion swaps the movement for a fade. The app needs iOS 26 or macOS 26.
 
-No account, no ads, and your history stays on the device. It is free, with an optional Pro subscription coming in version 1.7.
+No account, no ads, and your history stays on the device. It is free, with an optional Pro subscription coming in version 2.0.
 
 Pricing line:
 Free. Pro is optional.

@@ -7,7 +7,7 @@ struct ProgressTab: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            PageList {
                 Section {
                     StreakCard().padding(.vertical, 8)
                     .listRowBackground(Color.clear).listRowSeparator(.hidden)
@@ -27,7 +27,9 @@ struct ProgressTab: View {
                             Spacer()
                             Text(duration(r.seconds)).foregroundStyle(.secondary).monospacedDigit()
                         }
+                        .accessibilityElement(children: .combine)
                         .swipeActions { Button("Delete", role: .destructive) { library.remove(r) } }
+                        .contextMenu { Button("Delete", role: .destructive) { library.remove(r) } }   // for a mouse
                     }
                 }
                 .listRowBackground(palette.card)
@@ -69,13 +71,14 @@ struct ProgressTab: View {
 struct StreakCard: View {
     @EnvironmentObject var library: Library
     @Environment(\.palette) private var palette
+    @ScaledMetric(relativeTo: .largeTitle) private var bigNumber = 72.0
 
     var body: some View {
         let week = library.week()
         let done = week.filter(\.done).count
         VStack(spacing: 24) {
             VStack(spacing: 0) {
-                Text(library.streak(), format: .number).font(.system(size: 72, weight: .semibold)).monospacedDigit()
+                Text(library.streak(), format: .number).font(.system(size: bigNumber, weight: .semibold)).monospacedDigit()
                     .contentTransition(.numericText())
                 Text("day streak").font(.headline).foregroundStyle(.secondary)
             }

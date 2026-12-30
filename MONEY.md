@@ -4,11 +4,11 @@ How Airwell makes money. The company plan is `REVENUE.md` in the Code root; the 
 
 ## Price and rail
 
-Free to download (ASC 6810806058), iPhone and Mac. From 1.7, Airwell Pro is $1.99 a month or $14.99 a year after 3 free days, sold through the App Store. Apple keeps 15%. The web app at airwell.jaybulb.com stays free and has no Pro.
+Free to download (ASC 6810806058), iPhone and Mac. From 2.0, Airwell Pro is $1.99 a month or $14.99 a year after 3 free days, sold through the App Store. Apple keeps 15%. The web app at airwell.jaybulb.com stays free and has no Pro.
 
 ## What is actually sold
 
-Any number of your own patterns (the first is free) and a theme you design. Every built-in pattern, the ready-made themes, history, streaks, the widget, reminders, sound and Apple Health stay free. Anyone who had Airwell before 1.7 keeps everything (`ProPlan.hadItBefore`).
+Any number of your own patterns (the first is free) and a theme you design. Every built-in pattern, the ready-made themes, history, streaks, the widget, reminders, sound and Apple Health stay free. Anyone who had Airwell before 2.0 keeps everything (`ProPlan.hadItBefore`).
 
 ## Who pays and why
 

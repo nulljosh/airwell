@@ -1,4 +1,4 @@
-# iPhone pictures of every tab, light and dark, on a pull request that touches the app (artifact "shots").
+# iPhone and Watch pictures of every screen, in the Night and Paper themes, with sample data, on a pull request that touches the app (artifact "shots").
 # The iMac's Xcode 15 cannot build the app (the iOS 18 Tab API), so native UI is checked here.
 name: shots
 on:
@@ -11,7 +11,7 @@ concurrency: { group: "shots-${{ github.ref }}", cancel-in-progress: true }
 jobs:
   shots:
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 45
     defaults: { run: { working-directory: ios } }
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +28,7 @@ jobs:
         run: |
           D=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys
-          ds=[([int(n) for n in k.split('iOS-')[1].split('-')],d['name'],d['udid']) for k,v in json.load(sys.stdin)['devices'].items() if 'iOS' in k for d in v if d['name'].startswith('iPhone') and 'Pro' in d['name'] and 'Max' not in d['name']]
+          ds=[([int(n) for n in k.split('iOS-')[1].split('-')],d['name'],d['udid']) for k,v in json.load(sys.stdin)['devices'].items() if 'iOS' in k for d in v if d['name'].startswith('iPhone') and 'Pro Max' in d['name']]   # 6.9 inch, a size the App Store takes
           print(sorted(ds)[-1][2])")
           echo "D=$D" >> "$GITHUB_ENV"
           xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b > /dev/null
@@ -38,26 +38,42 @@ jobs:
           grep -E "✘|error:|failed|Fatal|crash" test.log | head -60
           xcrun xcresulttool get test-results summary --path tests.xcresult | head -80
           exit 1
-      - name: Every tab, light and dark, and a session
+      - name: Every screen, in the Night and Paper themes
         run: |
           mkdir -p out; APP=$(ls -d build/Build/Products/Debug-iphonesimulator/*.app | head -1)
+          ID=com.nulljosh.breathe
           xcrun simctl status_bar "$D" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
           xcrun simctl install "$D" "$APP"
-          ID=com.nulljosh.breathe
-          for look in light dark; do
-            xcrun simctl ui "$D" appearance $look
-            for t in 0 1 2 3; do
-              xcrun simctl launch --terminate-running-process "$D" $ID -tab $t -hasSeenWelcome YES -sound YES -health YES; sleep 6
-              xcrun simctl io "$D" screenshot "out/tab$t-$look.png"
-            done
-            xcrun simctl launch --terminate-running-process "$D" $ID -demo 12 -hasSeenWelcome YES; sleep 6
-            xcrun simctl io "$D" screenshot "out/session-$look.png"
-            xcrun simctl launch --terminate-running-process "$D" $ID -demo 12 -hasSeenWelcome YES -selected 00000000-0000-0000-0000-000000000005; sleep 6
-            xcrun simctl io "$D" screenshot "out/open-$look.png"
-            xcrun simctl launch --terminate-running-process "$D" $ID -widgets YES -hasSeenWelcome YES; sleep 5
-            xcrun simctl io "$D" screenshot "out/widgets-$look.png"
+          DATA="$(xcrun simctl get_app_container "$D" $ID data)/Library/Application Support"
+          mkdir -p "$DATA"; python3 ../scripts/seed_shots.py "$DATA/windgate.json"
+          shot() {   # name, seconds to wait, launch arguments
+            n=$1; wait=$2; shift 2
+            xcrun simctl launch --terminate-running-process "$D" $ID -hasSeenWelcome YES "$@" > /dev/null; sleep $wait
+            xcrun simctl io "$D" screenshot "out/$n.png"
+          }
+          for look in night paper; do
+            for t in 0 1 2 3; do shot tab$t-$look 6 -theme $look -tab $t -sound YES -health YES; done
+            shot session-$look 6 -theme $look -demo 12
+            shot open-$look 6 -theme $look -demo 12 -selected 00000000-0000-0000-0000-000000000005
+            shot meditate-$look 6 -theme $look -meditate YES
+            shot guided-$look 6 -theme $look -demo 12 -meditate YES
+          done
+          shot welcome 6 -hasSeenWelcome NO
+          shot editor 6 -tab 1 -newPattern YES
+          shot ending 9 -demo 57
+          shot widgets 5 -widgets YES
+          for l in de ru ja ar; do   # the longest words, no spaces, right to left
+            shot meditate-$l 6 -meditate YES -AppleLanguages "($l)"
+            shot guided-$l 3 -demo 57 -meditate YES -AppleLanguages "($l)"
           done
           sips -g pixelWidth -g pixelHeight out/*.png | grep -c pixelWidth
+      - name: The watch app, inside the iPhone app
+        run: |
+          W=$(xcrun simctl list devices available | grep -m1 "Apple Watch Series" | grep -oE "[0-9A-F-]{36}")
+          APP=$(ls -d build/Build/Products/Debug-iphonesimulator/Airwell.app/Watch/*.app | head -1)
+          xcrun simctl boot "$W"; xcrun simctl bootstatus "$W" -b > /dev/null; xcrun simctl install "$W" "$APP"
+          xcrun simctl launch "$W" com.nulljosh.breathe.watchos; sleep 15; xcrun simctl io "$W" screenshot out/watch-setup.png
+          xcrun simctl launch --terminate-running-process "$W" com.nulljosh.breathe.watchos -demo YES; sleep 12; xcrun simctl io "$W" screenshot out/watch-session.png
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: shots, path: ios/out }

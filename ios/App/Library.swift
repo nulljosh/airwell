@@ -1,8 +1,6 @@
 import Foundation
 import UserNotifications
-#if os(iOS)
 import WidgetKit
-#endif
 
 struct Record: Codable, Identifiable, Equatable {
     var id = UUID()
@@ -74,16 +72,14 @@ final class Library: ObservableObject {
         shareWithWidget()
     }
 
-    /// The Home Screen widget reads its streak, week and colours from the App Group.
+    /// The widget (Home Screen on iPhone, desktop on Mac) reads its streak, week and colours from the App Group.
     func shareWithWidget() {
-        #if os(iOS)
         guard file == Library.defaultFile else { return }   // tests write elsewhere and leave the widget alone
         let days = Set(records.map { Calendar.current.startOfDay(for: $0.date) }).sorted(by: >).prefix(60)
         let snap = Snapshot(days: Array(days), palette: palette)
         guard snap != Snapshot.load() else { return }
         snap.save()
         WidgetCenter.shared.reloadAllTimelines()
-        #endif
     }
 
     // MARK: theme
@@ -167,6 +163,7 @@ final class Library: ObservableObject {
                 return
             }
             reminderDenied = false
+            guard reminderOn, time == reminderTime else { return }   // switched off or changed while we asked
             let content = UNMutableNotificationContent()
             content.title = String(localized: "Time to breathe")
             content.body = String(localized: "A few minutes is enough.")

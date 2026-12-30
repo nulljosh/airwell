@@ -214,6 +214,63 @@ private func library(_ dir: URL = FileManager.default.temporaryDirectory.appendi
 }
 
 @MainActor @Test func peopleFromBeforePlansKeepEverything() {
-    for old in ["1.0", "1.2", "1.6", "202612070149", "202612181250"] { #expect(ProPlan.app.hadItBefore(old)) }
-    for new in ["1.7", "1.10", "202612181900"] { #expect(!ProPlan.app.hadItBefore(new)) }
+    for old in ["1.0", "1.2", "1.6", "202612070149", "202612181250", "202612221320"] { #expect(ProPlan.app.hadItBefore(old)) }
+    for new in ["1.7", "1.10", "202612281700"] { #expect(!ProPlan.app.hadItBefore(new)) }
+}
+
+// MARK: trying to break it
+
+@MainActor @Test func aSessionSurvivesAnyOrderOfTaps() {
+    var seed: UInt64 = 7
+    func next(_ n: Int) -> Int { seed = seed &* 6364136223846793005 &+ 1; return Int((seed >> 33) % UInt64(n)) }
+    let runner = Runner()
+    var ended: [Int] = []
+    runner.onEnd = { _, seconds, _ in ended.append(seconds) }
+    var now = Date(timeIntervalSince1970: 1_000_000)
+    for _ in 0..<5000 {
+        now += Double([-3600, -1, 0, 1, 7, 45, 700, 90_000][next(8)])   // the clock jumps, both ways
+        switch next(6) {
+        case 0: runner.begin(Pattern.presets[next(Pattern.presets.count)], minutes: [1, 3, 5, 10][next(4)], now: now)
+        case 1: runner.pause(now: now)
+        case 2: runner.resume(now: now)
+        case 3: runner.stop(now: now)
+        case 4: runner.dismiss()
+        default: runner.step(now: now)
+        }
+        #expect(runner.left >= 0 && runner.left <= max(runner.total, 0))
+        #expect(runner.breaths >= 0)
+        if let tick = runner.tick { #expect(tick.scale.isFinite && tick.turn.isFinite && tick.remaining >= 0) }
+    }
+    runner.stop(now: now)
+    #expect(ended.allSatisfy { $0 >= 0 && $0 <= 600 })
+}
+
+@Test func oddPatternsNeverGiveNonsense() {
+    let odd = [Pattern(name: "a", inhale: 1, holdIn: 0, exhale: 1, holdOut: 0, isCustom: true),
+               Pattern(name: "b", inhale: 60, holdIn: 60, exhale: 60, holdOut: 60, isCustom: true),
+               Pattern(name: "c", inhale: 0, holdIn: 0, exhale: 0, holdOut: 0, isCustom: true)]   // only a damaged file could hold this one
+    for p in odd + Pattern.presets {
+        for t in [0, 0.001, 0.999, 1, 2, 3599.5, 1e9] {
+            let tick = p.tick(at: t)
+            #expect((Pattern.low...1).contains(tick.scale), "\(p.name) at \(t)")
+            #expect(tick.remaining >= 0)
+        }
+    }
+}
+
+@MainActor @Test func damagedOrHugeSavedDataDoesNotStopTheApp() throws {
+    let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    for (i, junk) in ["", "{", "[]", "{\"custom\":null}", String(repeating: "x", count: 100_000)].enumerated() {
+        let file = dir.appendingPathComponent("\(i).json")
+        try Data(junk.utf8).write(to: file)
+        let broken = Library(file: file, defaults: UserDefaults(suiteName: UUID().uuidString)!)
+        #expect(broken.records.isEmpty && broken.custom.isEmpty)
+        broken.record(pattern: "Box", seconds: 60)
+        #expect(Library(file: file, defaults: UserDefaults(suiteName: UUID().uuidString)!).records.count == 1)
+    }
+    let big = library(dir)
+    for i in 0..<1000 { big.record(pattern: "100% %@ %lld", seconds: 60, date: .now - Double(i) * 86_400) }
+    #expect(big.streak() == 1000 && big.longestStreak() == 1000)
+    #expect(L("100% %@ %lld") == "100% %@ %lld")   // a name you typed shows as typed in the history
 }

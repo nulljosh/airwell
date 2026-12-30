@@ -142,9 +142,11 @@ final class Runner: ObservableObject {
     private func run() {
         Awake.set(true)
         timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: 1.0 / 60, repeats: true) { [weak self] _ in
+        let ticking = Timer(timeInterval: 1.0 / 60, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.step(now: .now) }
         }
+        RunLoop.main.add(ticking, forMode: .common)   // keeps going while a menu is open or a window is dragged
+        timer = ticking
     }
 
     func pause(now: Date = .now) {
@@ -165,7 +167,8 @@ final class Runner: ObservableObject {
 
     func step(now: Date) {
         guard !paused, let start, let pattern else { return }
-        let t = now.timeIntervalSince(start)
+        var t = now.timeIntervalSince(start)
+        if t < 0 { self.start = now; t = 0 }   // the clock was set back: start over rather than count below zero
         if t >= total { return finish(seconds: Int(total), done: true) }
         let tick = pattern.tick(at: t)
         if tick.phase != lastPhase { lastPhase = tick.phase; onPhase?(tick.phase) }
@@ -175,7 +178,7 @@ final class Runner: ObservableObject {
 
     func stop(now: Date = .now) {
         guard let start else { return }
-        finish(seconds: Int((pausedAt ?? now).timeIntervalSince(start)), done: false)
+        finish(seconds: Int(min(total, max(0, (pausedAt ?? now).timeIntervalSince(start)))), done: false)
     }
 
     private func finish(seconds: Int, done: Bool) {
