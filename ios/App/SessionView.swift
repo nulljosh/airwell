@@ -133,15 +133,28 @@ struct EndingView: View {
 /// The one big button on a screen.
 struct MainButton: View {
     @Environment(\.palette) private var palette
+    #if os(macOS)
+    @Environment(\.appearsActive) private var appearsActive
+    #endif
     var title: LocalizedStringKey
     var action: () -> Void
 
     var body: some View {
+        #if os(macOS)
+        // A Mac push button: its own width, and Return presses it.
+        Button(action: action) {
+            // A background window draws the button grey, so the ink follows it.
+            Text(title).frame(minWidth: 140).foregroundStyle(appearsActive ? palette.accent.ink.color : Color.primary)
+        }
+        .buttonStyle(.borderedProminent).tint(palette.accent.color).controlSize(.extraLarge)
+        .keyboardShortcut(.defaultAction)
+        #else
         Button(action: action) {
             Text(title).font(.headline).frame(maxWidth: .infinity, minHeight: 36)
                 .foregroundStyle(palette.accent.ink.color)
         }
         .buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
         .tint(palette.accent.color).controlSize(.large)
+        #endif
     }
 }

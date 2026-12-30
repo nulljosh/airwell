@@ -6,25 +6,42 @@ struct BreatheView: View {
     @Environment(\.palette) private var palette
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.verticalSizeClass) private var height
-    @State private var meditating = UserDefaults.standard.bool(forKey: "meditate")   // launch argument, for screenshots
+    @AppStorage("meditate") private var meditating = false   // kept, so a meditation ends back on Meditate
 
     var body: some View {
         let layout = height == .compact ? AnyLayout(HStackLayout(spacing: 24)) : AnyLayout(VStackLayout(spacing: 32))
         ZStack {
             GlowBackground()
+            #if os(macOS)
+            // Side by side, as a Mac window is wide: the circle, then what to do with it.
+            HStack(spacing: 48) {
+                circle
+                VStack(spacing: 32) {
+                    header
+                    controls
+                }
+                .frame(width: 280)
+            }
+            .padding(32)
+            #else
             layout {
                 header.frame(maxWidth: .infinity)
-                BreathCircle(pattern: library.selected) {
-                    Image(systemName: "wind").font(.largeTitle)
-                        .symbolEffect(.pulse, isActive: !reduceMotion)
-                }
-                .frame(maxHeight: .infinity)
-                .accessibilityHidden(true)
+                circle
                 controls.frame(maxWidth: 480)
             }
             .padding(24)
+            #endif
         }
         .sensoryFeedback(trigger: library.minutes) { _, _ in library.haptics ? .selection : nil }
+    }
+
+    private var circle: some View {
+        BreathCircle(pattern: library.selected) {
+            Image(systemName: "wind").font(.largeTitle)
+                .symbolEffect(.pulse, isActive: !reduceMotion)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityHidden(true)
     }
 
     private var header: some View {

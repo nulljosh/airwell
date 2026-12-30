@@ -3,6 +3,7 @@ import WatchKit
 
 /// The phone app's patterns on the wrist: pick one, pick a length, and follow the taps.
 struct ContentView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("selected") private var selected = Pattern.presets[0].id.uuidString
     @AppStorage("minutes") private var minutes = 3
     @StateObject private var session = WatchSession()
@@ -41,8 +42,9 @@ struct ContentView: View {
             let tick = session.pattern.tick(at: passed)
             let left = max(0, session.total - passed)
             VStack(spacing: 6) {
-                Circle().fill(Palette.night.breath.color)
-                    .scaleEffect(tick.scale)
+                // Reduce Motion: the circle holds still and brightens and dims instead.
+                Circle().fill(Palette.night.breath.color.opacity(reduceMotion ? tick.scale : 1))
+                    .scaleEffect(reduceMotion ? 0.75 : tick.scale)
                     .overlay {
                         if !session.pattern.isOpen {
                             Text(Int(tick.remaining.rounded(.up)), format: .number)
@@ -57,7 +59,7 @@ struct ContentView: View {
                         .monospacedDigit().foregroundStyle(.secondary)
                     Spacer()
                     Button("End", systemImage: "xmark") { session.end() }
-                        .labelStyle(.iconOnly).buttonStyle(.bordered).buttonBorderShape(.circle).controlSize(.mini)
+                        .labelStyle(.iconOnly).buttonStyle(.bordered).buttonBorderShape(.circle).controlSize(.small)
                 }
                 .font(.footnote)
             }

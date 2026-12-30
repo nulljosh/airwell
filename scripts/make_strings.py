@@ -8,6 +8,7 @@ S = {
 "Patterns": ["Ritmos","Rythmes","Muster","Schemi","Ritmos","パターン","패턴","节奏","節奏","Ритмы","الأنماط"],
 "Progress": ["Progreso","Progrès","Fortschritt","Progressi","Progresso","進捗","진행","进度","進度","Прогресс","التقدّم"],
 "Settings": ["Ajustes","Réglages","Einstellungen","Impostazioni","Ajustes","設定","설정","设置","設定","Настройки","الإعدادات"],
+"Settings…": ["Ajustes…","Réglages…","Einstellungen…","Impostazioni…","Ajustes…","設定…","설정…","设置…","設定…","Настройки…","الإعدادات…"],
 "Welcome to": ["Te damos la bienvenida a","Bienvenue dans","Willkommen bei","Benvenuto in","Boas-vindas ao","ようこそ","환영합니다","欢迎使用","歡迎使用","Добро пожаловать в","مرحبًا بك في"],
 "Guided patterns": ["Ritmos guiados","Rythmes guidés","Geführte Muster","Schemi guidati","Ritmos guiados","ガイド付きパターン","안내 패턴","引导节奏","引導節奏","Ритмы с подсказками","أنماط موجّهة"],
 "Box, 4-7-8, Relax and Coherent, or make your own.": ["Box, 4-7-8, Relax y Coherent, o crea el tuyo.","Box, 4-7-8, Relax et Coherent, ou créez le vôtre.","Box, 4-7-8, Relax und Coherent, oder erstelle dein eigenes.","Box, 4-7-8, Relax e Coherent, oppure creane uno tuo.","Box, 4-7-8, Relax e Coherent, ou crie o seu.","ボックス、4-7-8、リラックス、コヒーレント。自分のパターンも作れます。","박스, 4-7-8, 릴렉스, 코히어런트 중에서 고르거나 직접 만드세요.","方框、4-7-8、放松、协调，也可以自己创建。","方框、4-7-8、放鬆、協調，也可以自己建立。","Box, 4-7-8, Relax и Coherent, или создайте свой.","أنماط جاهزة، أو أنشئ نمطك الخاص."],

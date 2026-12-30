@@ -2,6 +2,23 @@
 
 > Priority tier 1 (2026-10-17): live blocker, work first. Order: live blockers, ship pushes, active features, portfolio, exploratory. See ~/Documents/Code/LOOP-HANDOFF.md.
 
+## Versions
+
+Each big number is one promise. Nothing moves to the next until the last one is live and used.
+
+- **2.0, it feels right.** Translated meditations, the watch app, the Mac widget, a Mac app that looks like one. In progress.
+- **3.0, it has a voice.** Spoken guidance for the four meditations, ambient sound (rain, ocean), sleep timer, meditations on the watch.
+- **4.0, it follows you.** iCloud sync of patterns and history across iPhone, watch and Mac. No account.
+- **5.0, it fits your day.** Siri and Shortcuts, lock screen and watch face widgets, Live Activity, a Mac menu bar breather, Focus filters.
+- **6.0, it teaches.** Short courses (sleep, stress, focus) built from patterns and meditations, a week at a time.
+- **7.0, it notices.** Heart rate before and after on the watch, stored in Health, shown as your own trend. No medical claims.
+- **8.0, everywhere.** Android, Windows and Linux from `kmp/` at parity, on their stores. iPad and Apple TV layouts.
+- **9.0, together.** Breathe with someone at the same pace, over SharePlay.
+- **10.0, the quiet standard.** The one breathing app people name: rebuilt on a decade of small fixes, every screen A+, every language read by a native speaker, $1,000 a month from Pro.
+- **25.0, on every surface.** Vision Pro, CarPlay (parked only), a web embed anyone can put on their site.
+- **50.0, useful to others.** Clinics and schools use it: an offline classroom mode, a printed pattern card, studied with someone qualified before anything is claimed.
+- **100.0, still here.** Runs on whatever people wear then, opens in one tap, collects nothing, and your streak from today still counts.
+
 ## Release
 - 1.1 is live on iPhone and Mac. Product Hunt from launch/producthunt.md.
 - 1.2 (build 202612070149) submitted for iPhone and Mac on 2026-12-07. Goes live by itself when approved. Store screenshots still show 1.1, refresh them with the next version.

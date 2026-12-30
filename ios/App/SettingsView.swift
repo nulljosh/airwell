@@ -50,11 +50,6 @@ struct SettingsView: View {
                     if library.reminderDenied { Text("Notifications are off for Airwell. Turn them on in system Settings.") }
                 }
                 Section {
-                    Link("Support", destination: URL(string: "https://airwell.jaybulb.com")!)
-                } footer: {
-                    Text("Your patterns and history stay on this device.")
-                }
-                Section {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 52), spacing: 12)], spacing: 12) {
                         ForEach(Palette.presets + [library.customTheme]) { swatch($0) }
                     }
@@ -69,10 +64,20 @@ struct SettingsView: View {
                 } footer: {
                     if library.themeID == "custom" { Text("Text colours adjust themselves so everything stays readable.") }
                 }
+                Section {
+                    Link("Support", destination: URL(string: "https://airwell.jaybulb.com")!)
+                } footer: {
+                    Text("Your patterns and history stay on this device.")
+                }
                 }
                 .listRowBackground(palette.card)
             }
+            .formStyle(.grouped)
+            .tint(palette.accent.color)
             .scrollContentBackground(.hidden)
+            #if os(macOS)
+            .frame(maxWidth: 640).frame(maxWidth: .infinity)
+            #endif
             .background(palette.background.color)
             .navigationTitle("Settings")
             .animation(.smooth, value: library.themeID)

@@ -1,5 +1,19 @@
 import SwiftUI
 
+/// A List on iPhone. On the Mac, the same grouped boxes as Settings.
+struct PageList<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        #if os(macOS)
+        Form { content }.formStyle(.grouped)
+            .frame(maxWidth: 640).frame(maxWidth: .infinity)
+        #else
+        List { content }
+        #endif
+    }
+}
+
 struct PatternsView: View {
     @EnvironmentObject var library: Library
     @Environment(\.palette) private var palette
@@ -7,7 +21,7 @@ struct PatternsView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            PageList {
                 Group {
                 Section("Built in") { ForEach(Pattern.presets) { row($0) } }
                 Section("Yours") {
@@ -16,7 +30,7 @@ struct PatternsView: View {
                     }
                     ForEach(library.custom) { p in
                         row(p)
-                            .swipeActions { actions(p) }
+                            .swipeActions(allowsFullSwipe: false) { actions(p) }   // deleting takes a tap
                             .contextMenu { actions(p) }
                     }
                 }
@@ -35,6 +49,11 @@ struct PatternsView: View {
                 }
             }
             .sheet(item: $editing) { PatternEditor(pattern: $0) }
+            #if DEBUG
+            .onAppear {   // screenshots: `-newPattern YES`
+                if UserDefaults.standard.bool(forKey: "newPattern") { editing = Pattern(name: "", inhale: 4, holdIn: 0, exhale: 6, holdOut: 0, isCustom: true) }
+            }
+            #endif
         }
     }
 
@@ -56,7 +75,11 @@ struct PatternsView: View {
                 Spacer()
                 if library.selectedID == p.id { Image(systemName: "checkmark").foregroundStyle(palette.breath.color).transition(.scale.combined(with: .opacity)) }
             }
+            .contentShape(Rectangle())
         }
+        #if os(macOS)
+        .buttonStyle(.plain)   // a row, not a push button
+        #endif
         .animation(.snappy, value: library.selectedID)
         .sensoryFeedback(trigger: library.selectedID) { _, _ in library.haptics ? .selection : nil }
         .accessibilityAddTraits(library.selectedID == p.id ? .isSelected : [])
@@ -78,6 +101,7 @@ struct PatternEditor: View {
                 stepper("Hold", $pattern.holdOut, min: 0)
                 Text("One breath takes \(pattern.cycle.formatted()) seconds.").foregroundStyle(.secondary)
             }
+            .formStyle(.grouped)
             .navigationTitle(pattern.name.isEmpty ? L("New pattern") : pattern.name)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
@@ -92,6 +116,9 @@ struct PatternEditor: View {
             }
         }
         .presentationDetents([.medium, .large])
+        #if os(macOS)
+        .frame(width: 360, height: 372)
+        #endif
     }
 
     private func stepper(_ title: LocalizedStringKey, _ value: Binding<Double>, min: Double) -> some View {
