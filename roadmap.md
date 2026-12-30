@@ -2,11 +2,9 @@
 
 > Priority tier 1 (2026-10-17): live blocker, work first. Order: live blockers, ship pushes, active features, portfolio, exploratory. See ~/Documents/Code/LOOP-HANDOFF.md.
 
-## Handoff 2026-12-30: finish iPhone 2.0
+## In review
 
-- Mac 2.0 (build 202612301201) submitted with both subscriptions, waiting for review (submission 39911ffe-3295-4b97-a976-a3d608a5a1da).
-- iPhone 2.0 not submitted. Version 05a985b3-9861-4067-88f4-6a13c5a29ecb has text and notes; build 202612301200 is uploaded. Needs: new iPhone screenshots and Apple Watch screenshots from the `shots` run on PR 35, attach the build, add the version to a review submission, submit. Joshua already said yes.
-- Then merge PR 35, close PR 30, `npx wrangler deploy`, update the labs GTM.md row.
+- 2.0 submitted on Mac and iPhone 2026-12-30, with both subscriptions (on the Mac submission). Releases itself once approved.
 - Not yet seen on screen: the Mac plans sheet after the side-by-side fix.
 
 ## Versions
