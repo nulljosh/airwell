@@ -9,7 +9,7 @@ settings:
   base:
     SWIFT_VERSION: "5.9"
     MARKETING_VERSION: "2.0"
-    CURRENT_PROJECT_VERSION: "202612301200"
+    CURRENT_PROJECT_VERSION: "202612301201"
 targets:
   # The watch app, inside the iPhone app.
   AirwellWatch:
