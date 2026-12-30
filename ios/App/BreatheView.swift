@@ -6,7 +6,7 @@ struct BreatheView: View {
     @Environment(\.palette) private var palette
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.verticalSizeClass) private var height
-    @State private var meditating = false
+    @State private var meditating = UserDefaults.standard.bool(forKey: "meditate")   // launch argument, for screenshots
 
     var body: some View {
         let layout = height == .compact ? AnyLayout(HStackLayout(spacing: 24)) : AnyLayout(VStackLayout(spacing: 32))

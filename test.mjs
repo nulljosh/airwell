@@ -80,3 +80,13 @@ test("a meditation gives every line its turn, in order", () => {
     assert.deepEqual(seen, lines, name);
   }
 });
+
+test('every guided meditation line is translated in every language', () => {
+  const strings = JSON.parse(readFileSync('ios/App/Localizable.xcstrings', 'utf8')).strings;
+  const swift = readFileSync('ios/App/Meditation.swift', 'utf8');
+  const lists = [...swift.matchAll(/name: "([^"]+)", lines: \[([^\]]+)\]/g)];
+  assert.equal(lists.length, 4);
+  for (const [, name, lines] of lists)
+    for (const line of [name, ...[...lines.matchAll(/"([^"]+)"/g)].map((m) => m[1])])
+      assert.equal(Object.keys(strings[line]?.localizations ?? {}).length, 11, line);
+});

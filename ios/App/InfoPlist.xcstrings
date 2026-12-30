@@ -2,7 +2,7 @@
   "sourceLanguage": "en",
   "version": "1.0",
   "strings": {
-    "NSHealthShareUsageDescription": {
+    "NSHealthUpdateUsageDescription": {
       "extractionState": "manual",
       "localizations": {
         "es": {
@@ -73,7 +73,7 @@
         }
       }
     },
-    "NSHealthUpdateUsageDescription": {
+    "NSHealthShareUsageDescription": {
       "extractionState": "manual",
       "localizations": {
         "es": {

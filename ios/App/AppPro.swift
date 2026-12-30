@@ -64,11 +64,14 @@ final class ProStore: ObservableObject {
 
     func refresh() async {
         guard Self.canSell else { return }
+        // Not in the simulator: asking there opens an Apple sign-in box over the app, and it is never production anyway.
+        #if !targetEnvironment(simulator)
         if !isEarly, case .verified(let app)? = try? await AppTransaction.shared, app.environment == .production,
            plan.hadItBefore(app.originalAppVersion) {
             UserDefaults.standard.set(true, forKey: Self.earlyKey) // kept, so being offline later can't lock it
             isEarly = true
         }
+        #endif
         var owned = isEarly
         for await result in StoreKit.Transaction.currentEntitlements {
             if case .verified(let tx) = result, plan.ids.contains(tx.productID), tx.revocationDate == nil { owned = true }

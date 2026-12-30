@@ -16,6 +16,7 @@ struct AirwellApp: App {
         }
         #if os(macOS)
         .defaultSize(width: 480, height: 760)
+        .commands { CommandGroup(replacing: .newItem) {} }   // one session, one window
         #endif
     }
 }
@@ -79,7 +80,8 @@ struct RootView: View {
             #if DEBUG
             // Screenshots: `-demo 12` opens twelve seconds into a one minute session.
             let demo = UserDefaults.standard.double(forKey: "demo")
-            if demo > 0 { runner.begin(library.selected, minutes: 1, now: .now - demo) }
+            let guided = UserDefaults.standard.bool(forKey: "meditate") ? Meditation.named(library.meditation) : nil
+            if demo > 0 { runner.begin(guided == nil ? library.selected : Pattern.presets.last!, minutes: 1, now: .now - demo, meditation: guided) }
             #endif
         }
     }

@@ -2,7 +2,7 @@ import SwiftUI
 
 extension ProPlan {
     static let app = ProPlan(
-        name: "Airwell Pro", base: "com.nulljosh.breathe.pro", firstVersion: "1.7", firstBuild: "202612181900",
+        name: "Airwell Pro", base: "com.nulljosh.breathe.pro", firstVersion: "1.7", firstBuild: "202612230000",
         symbol: "wind",
         points: [("As many patterns of your own as you like", "waveform.path"),
                  ("Design your own theme, colour by colour", "paintpalette")],

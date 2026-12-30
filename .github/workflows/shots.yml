@@ -56,8 +56,25 @@ jobs:
             xcrun simctl io "$D" screenshot "out/open-$look.png"
             xcrun simctl launch --terminate-running-process "$D" $ID -widgets YES -hasSeenWelcome YES; sleep 5
             xcrun simctl io "$D" screenshot "out/widgets-$look.png"
+            xcrun simctl launch --terminate-running-process "$D" $ID -meditate YES -hasSeenWelcome YES; sleep 6
+            xcrun simctl io "$D" screenshot "out/meditate-$look.png"
+            xcrun simctl launch --terminate-running-process "$D" $ID -demo 12 -meditate YES -hasSeenWelcome YES; sleep 6
+            xcrun simctl io "$D" screenshot "out/guided-$look.png"
+          done
+          for l in de ru ja ar; do   # the longest words, no spaces, right to left
+            xcrun simctl launch --terminate-running-process "$D" $ID -meditate YES -hasSeenWelcome YES -AppleLanguages "($l)"; sleep 6
+            xcrun simctl io "$D" screenshot "out/meditate-$l.png"
+            xcrun simctl launch --terminate-running-process "$D" $ID -demo 57 -meditate YES -hasSeenWelcome YES -AppleLanguages "($l)"; sleep 2
+            xcrun simctl io "$D" screenshot "out/guided-$l.png"
           done
           sips -g pixelWidth -g pixelHeight out/*.png | grep -c pixelWidth
+      - name: The watch app, inside the iPhone app
+        run: |
+          W=$(xcrun simctl list devices available | grep -m1 "Apple Watch Series" | grep -oE "[0-9A-F-]{36}")
+          APP=$(ls -d build/Build/Products/Debug-iphonesimulator/Airwell.app/Watch/*.app | head -1)
+          xcrun simctl boot "$W"; xcrun simctl bootstatus "$W" -b > /dev/null; xcrun simctl install "$W" "$APP"
+          xcrun simctl launch "$W" com.nulljosh.breathe.watchos; sleep 15; xcrun simctl io "$W" screenshot out/watch-setup.png
+          xcrun simctl launch --terminate-running-process "$W" com.nulljosh.breathe.watchos -demo YES; sleep 12; xcrun simctl io "$W" screenshot out/watch-session.png
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: shots, path: ios/out }

@@ -8,8 +8,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "1.7"
-    CURRENT_PROJECT_VERSION: "202612280010"
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "202612301200"
 targets:
   # The watch app, inside the iPhone app.
   AirwellWatch:
@@ -18,12 +18,16 @@ targets:
     deploymentTarget: "10.0"
     sources:
       - path: ../watchos
-        excludes: ["*.xcodeproj", "*.yml", "*.md", "*.svg", "*.entitlements"]
+        excludes: ["*.xcodeproj", "*.yml", "*.md", "*.svg", "*.entitlements", "Info.plist"]
+      - path: App/Pattern.swift
+      - path: App/Theme.swift
+      - path: App/Localizable.xcstrings
     settings:
       base:
         PRODUCT_NAME: Airwell
         PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.breathe.watchos
         GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: ../watchos/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Airwell
         INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.nulljosh.breathe
         INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: YES
@@ -52,10 +56,9 @@ targets:
       - target: AirwellWatch
         destinationFilters: [iOS]
       - target: AirwellWidget
-        destinationFilters: [iOS]
   AirwellWidget:
     type: app-extension
-    supportedDestinations: [iOS]
+    supportedDestinations: [iOS, macOS]
     sources:
       - path: Widget
       - path: App/Days.swift
@@ -71,6 +74,7 @@ targets:
         DEVELOPMENT_TEAM: QMM486NPYC
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: Widget/Widget.entitlements
+        CODE_SIGN_ENTITLEMENTS[sdk=macosx*]: Widget/Widget-macOS.entitlements
         SKIP_INSTALL: YES
   AirwellTests:
     type: bundle.unit-test
